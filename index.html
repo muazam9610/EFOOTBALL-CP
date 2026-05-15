@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,6 +24,21 @@
                         'ucl-success': '#10b981',
                         'ucl-warning': '#f59e0b',
                         'ucl-danger': '#ef4444',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px rgba(0, 204, 255, 0.5)' },
+                            '100%': { boxShadow: '0 0 20px rgba(0, 204, 255, 0.8)' },
+                        }
                     }
                 }
             }
@@ -38,6 +52,25 @@
             margin: 0;
             padding: 0;
             overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.05"><path fill="none" stroke="%2300ccff" stroke-width="0.5" d="M10,10 L90,10 M10,20 L90,20 M10,30 L90,30 M10,40 L90,40 M10,50 L90,50 M10,60 L90,60 M10,70 L90,70 M10,80 L90,80 M10,90 L90,90 M20,10 L20,90 M30,10 L30,90 M40,10 L40,90 M50,10 L50,90 M60,10 L60,90 M70,10 L70,90 M80,10 L80,90"/></svg>');
+            background-repeat: repeat;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        * {
+            position: relative;
+            z-index: 1;
         }
         
         .custom-scrollbar::-webkit-scrollbar { 
@@ -45,17 +78,35 @@
         }
         
         .custom-scrollbar::-webkit-scrollbar-thumb { 
-            background-color: #00ccff; 
+            background: linear-gradient(135deg, #00ccff, #0066ff);
             border-radius: 4px; 
         }
         
         .custom-scrollbar::-webkit-scrollbar-track { 
             background-color: #1a0d1e; 
+            border-radius: 4px;
         }
         
         .tab-button {
             transition: all 0.3s ease;
             cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tab-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 204, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .tab-button:hover::before {
+            left: 100%;
         }
         
         .section-header-bg {
@@ -64,14 +115,17 @@
         }
         
         .stat-card {
-            background: linear-gradient(145deg, #002b70 0%, #003399 100%);
+            background: linear-gradient(145deg, rgba(0, 43, 112, 0.9) 0%, rgba(0, 51, 153, 0.9) 100%);
             border: 1px solid rgba(0, 204, 255, 0.2);
             border-radius: 12px;
-            transition: transform 0.3s ease;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
         }
         
         .stat-card:hover {
-            transform: translateY(-2px);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 204, 255, 0.2);
+            border-color: rgba(0, 204, 255, 0.5);
         }
         
         @keyframes fadeIn {
@@ -80,7 +134,12 @@
         }
         
         .fade-in {
-            animation: fadeIn 0.5s ease-out;
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
         }
         
         @keyframes news-scroll {
@@ -91,7 +150,6 @@
         .news-scroller {
             display: inline-block;
             white-space: nowrap;
-            padding-left: 100%;
             animation: news-scroll 30s linear infinite;
         }
         
@@ -105,48 +163,47 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background-image: url('https://i.postimg.cc/nzwxmDN6/unnamed-(20).jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            z-index: 100;
-        }
-        
-        .welcome-screen::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.7) 100%);
-        }
-        
-        .enter-button-container {
-            position: absolute;
-            bottom: 15%;
-            left: 0;
-            width: 100%;
-            text-align: center;
-            z-index: 10;
-        }
-        
-        .hidden-button {
-            background: transparent;
-            border: none;
-            color: transparent;
+            background: linear-gradient(135deg, #001c4d 0%, #003399 50%, #00ccff 100%);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
-            padding: 30px 60px;
-            font-size: 0;
-            position: relative;
-            width: 300px;
-            height: 80px;
+            transition: opacity 0.8s ease;
         }
         
-        .hidden-button:hover {
-            background: rgba(0, 204, 255, 0.1);
-            border-radius: 40px;
-            outline: 3px solid rgba(0, 204, 255, 0.2);
+        .welcome-content {
+            text-align: center;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .welcome-title {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #00ccff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        
+        .enter-button {
+            background: linear-gradient(135deg, #00ccff, #0066ff);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            box-shadow: 0 0 20px rgba(0, 204, 255, 0.5);
+        }
+        
+        .enter-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 204, 255, 0.8);
         }
         
         .match-card {
@@ -159,20 +216,13 @@
         
         .match-card:hover {
             border-color: #00ccff;
-            box-shadow: 0 0 15px rgba(0, 204, 255, 0.3);
-        }
-        
-        .match-stat-input {
-            width: 60px;
-            height: 36px;
-            text-align: center;
-            font-size: 14px;
-            padding: 6px;
-            margin: 0 3px;
+            box-shadow: 0 0 20px rgba(0, 204, 255, 0.3);
+            transform: translateX(5px);
         }
         
         .tournament-logo {
             filter: drop-shadow(0 0 10px rgba(0, 204, 255, 0.5));
+            animation: glow 3s ease-in-out infinite;
         }
         
         .team-name {
@@ -180,6 +230,28 @@
             text-overflow: ellipsis;
             white-space: nowrap;
             max-width: 120px;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(0, 204, 255, 0.3);
+            border-top-color: #00ccff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .pulse-animation {
+            animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(0, 43, 112, 0.3);
         }
         
         @media (max-width: 768px) {
@@ -197,30 +269,87 @@
                 margin: 10px 0;
             }
             
-            .match-stat-input {
-                width: 50px;
-                height: 32px;
-                font-size: 12px;
-                padding: 4px;
-                margin: 0 2px;
+            .welcome-title {
+                font-size: 2rem;
             }
-            
-            .hidden-button {
-                width: 250px;
-                height: 70px;
-                padding: 25px 50px;
-            }
+        }
+        
+        .gold-medal {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .silver-medal {
+            background: linear-gradient(135deg, #c0c0c0, #e8e8e8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .bronze-medal {
+            background: linear-gradient(135deg, #cd7f32, #f0a65a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .stat-card-enhanced {
+            background: linear-gradient(145deg, rgba(0, 43, 112, 0.95) 0%, rgba(0, 51, 153, 0.95) 100%);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .stat-card-enhanced:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 204, 255, 0.3);
+        }
+        
+        .group-standings-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .group-standings-table th,
+        .group-standings-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 204, 255, 0.2);
+        }
+        
+        .group-standings-table th:first-child,
+        .group-standings-table td:first-child {
+            text-align: left;
+        }
+        
+        .group-standings-table tr:hover {
+            background: rgba(0, 204, 255, 0.1);
         }
     </style>
 </head>
 <body class="bg-ucl-dark text-ucl-text min-h-screen overflow-x-hidden">
 
     <!-- Welcome Screen -->
-    <div id="welcome-screen" class="welcome-screen flex items-center justify-center fade-in">
-        <div class="enter-button-container">
-            <button id="enter-app-btn" class="hidden-button">
-                LET ME IN
+    <div id="welcome-screen" class="welcome-screen fade-in" onclick="enterApp()">
+        <div class="welcome-content">
+            <div class="tournament-logo mb-8">
+                <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" stroke="#00ccff" stroke-width="2" fill="none"/>
+                    <path d="M50 5 L50 95 M5 50 L95 50" stroke="#00ccff" stroke-width="1" opacity="0.3"/>
+                    <circle cx="50" cy="50" r="20" fill="#00ccff" opacity="0.2"/>
+                    <circle cx="50" cy="50" r="10" fill="#00ccff" opacity="0.5"/>
+                    <circle cx="50" cy="50" r="3" fill="#00ccff"/>
+                </svg>
+            </div>
+            <h1 class="welcome-title">EFOOTBALL CHAMPIONSHIP</h1>
+            <p class="text-cyan-300 text-lg mb-4">BY SALMAN SYED</p>
+            <div class="w-32 h-1 bg-gradient-to-r from-cyan-400 to-blue-600 mx-auto mb-6 rounded-full"></div>
+            <p class="text-white/80 text-sm mb-8">The Ultimate Virtual Football Experience</p>
+            <button class="enter-button">
+                <i class="ph-bold ph-door-open text-xl mr-2"></i>
+                ENTER THE ARENA
             </button>
+            <p class="text-cyan-400/60 text-xs mt-6">Click anywhere to begin</p>
         </div>
     </div>
 
@@ -228,20 +357,23 @@
     <div id="main-app" class="hidden max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 w-full">
 
         <!-- Header -->
-        <header class="flex flex-col sm:flex-row justify-between items-center bg-gradient-to-r from-blue-900 to-blue-800 p-4 rounded-2xl shadow-2xl mb-8 border-b-4 border-ucl-accent">
+        <header class="flex flex-col sm:flex-row justify-between items-center bg-gradient-to-r from-blue-900/90 via-blue-800/90 to-blue-900/90 backdrop-blur-md p-4 rounded-2xl shadow-2xl mb-8 border-b-4 border-ucl-accent animate-slideIn">
             <div class="flex items-center space-x-4">
-                <div class="tournament-logo">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f3/Logo_UEFA_Champions_League.png" 
-                         alt="UCL Logo" 
-                         class="w-12 h-12">
+                <div class="tournament-logo animate-pulse-slow">
+                    <svg width="50" height="50" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" stroke="#00ccff" stroke-width="2" fill="none"/>
+                        <circle cx="50" cy="50" r="20" fill="#00ccff" opacity="0.2"/>
+                        <circle cx="50" cy="50" r="10" fill="#00ccff" opacity="0.5"/>
+                        <circle cx="50" cy="50" r="3" fill="#00ccff"/>
+                    </svg>
                 </div>
                 <div>
-                    <h1 class="text-2xl sm:text-3xl font-bold text-white">EFOOTBALL CHAMPIONSHIP</h1>
-                    <p class="text-sm text-ucl-accent">BY SALMAN SYED</p>
+                    <h1 class="text-2xl sm:text-3xl font-black bg-gradient-to-r from-white to-cyan-400 bg-clip-text text-transparent">EFOOTBALL CHAMPIONSHIP</h1>
+                    <p class="text-sm text-ucl-accent font-semibold tracking-wider">BY SALMAN SYED</p>
                 </div>
             </div>
             
-            <div id="auth-status" class="mt-4 sm:mt-0 flex items-center space-x-2">
+            <div id="auth-status" class="mt-4 sm:mt-0 flex items-center space-x-3 bg-ucl-dark/50 px-4 py-2 rounded-full backdrop-blur-sm">
                 <i id="user-icon" class="ph-bold ph-user-circle text-2xl text-ucl-accent"></i>
                 <div>
                     <span id="user-display" class="font-semibold">Guest</span>
@@ -251,32 +383,43 @@
         </header>
 
         <!-- Navigation Tabs -->
-        <nav class="bg-gradient-to-r from-blue-800 to-blue-700 p-2 rounded-xl shadow-lg mb-8 sticky top-4 z-40 backdrop-blur-sm bg-opacity-90">
+        <nav class="bg-gradient-to-r from-blue-800/90 to-blue-700/90 backdrop-blur-md p-2 rounded-xl shadow-2xl mb-8 sticky top-4 z-40">
             <div class="flex flex-wrap justify-around text-center">
-                <div data-tab="admin" class="tab-button flex-1 py-3 px-2 rounded-lg text-white font-semibold text-sm sm:text-base border-2 border-transparent hover:bg-blue-900/50 transition-all">
+                <div data-tab="admin" class="tab-button flex-1 py-3 px-2 rounded-lg text-white font-bold text-sm sm:text-base transition-all hover:scale-105">
                     <i class="ph-bold ph-lock mr-2"></i> ADMIN
                 </div>
-                <div data-tab="fixtures" class="tab-button flex-1 py-3 px-2 rounded-lg text-white font-semibold text-sm sm:text-base border-2 border-transparent hover:bg-blue-900/50 transition-all">
+                <div data-tab="fixtures" class="tab-button flex-1 py-3 px-2 rounded-lg text-white font-bold text-sm sm:text-base transition-all hover:scale-105">
                     <i class="ph-bold ph-calendar-blank mr-2"></i> FIXTURES
                 </div>
-                <div data-tab="points" class="tab-button flex-1 py-3 px-2 rounded-lg text-white font-semibold text-sm sm:text-base border-2 border-transparent hover:bg-blue-900/50 transition-all">
+                <div data-tab="points" class="tab-button flex-1 py-3 px-2 rounded-lg text-white font-bold text-sm sm:text-base transition-all hover:scale-105">
                     <i class="ph-bold ph-table mr-2"></i> POINTS TABLE
                 </div>
-                <div data-tab="stats" class="tab-button flex-1 py-3 px-2 rounded-lg text-white font-semibold text-sm sm:text-base border-2 border-transparent hover:bg-blue-900/50 transition-all">
+                <div data-tab="stats" class="tab-button flex-1 py-3 px-2 rounded-lg text-white font-bold text-sm sm:text-base transition-all hover:scale-105">
                     <i class="ph-bold ph-chart-bar mr-2"></i> STATS
                 </div>
             </div>
         </nav>
 
         <!-- News Strip -->
-        <div id="news-strip-container" class="fixed bottom-0 left-0 right-0 bg-gradient-to-r from-blue-800 to-cyan-800 text-white py-3 px-4 shadow-2xl z-50 border-t-2 border-ucl-accent hidden">
-            <div class="max-w-6xl mx-auto flex items-center">
-                <span class="font-bold whitespace-nowrap mr-6 px-4 py-1 bg-white text-blue-900 rounded-full text-sm uppercase tracking-wider shadow-lg">
-                    <i class="ph-bold ph-megaphone mr-2"></i> LIVE NEWS
+        <div id="news-strip-container" class="fixed bottom-0 left-0 right-0 bg-gradient-to-r from-blue-900/95 to-cyan-900/95 backdrop-blur-md text-white py-3 px-4 shadow-2xl z-50 border-t-2 border-ucl-accent hidden">
+            <div class="max-w-6xl mx-auto flex items-center gap-4">
+                <span class="font-bold whitespace-nowrap px-4 py-1 bg-gradient-to-r from-red-500 to-pink-500 text-white rounded-full text-sm uppercase tracking-wider shadow-lg animate-pulse">
+                    <i class="ph-bold ph-megaphone mr-2"></i> LIVE
                 </span>
                 <div class="flex-1 overflow-hidden">
-                    <div id="news-text" class="news-scroller text-lg font-bold"></div>
+                    <div id="news-text" class="news-scroller text-base sm:text-lg font-bold"></div>
                 </div>
+                <button id="close-news" class="text-white/60 hover:text-white transition-colors">
+                    <i class="ph-bold ph-x text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center">
+            <div class="text-center">
+                <div class="loading-spinner mx-auto mb-4"></div>
+                <p class="text-white text-lg">Loading tournament data...</p>
             </div>
         </div>
 
@@ -288,7 +431,7 @@
                 <!-- Admin Authentication -->
                 <div id="admin-auth-panel" class="stat-card p-8 w-full">
                     <h2 class="text-2xl font-bold text-white section-header-bg p-4 rounded-xl mb-6 flex items-center">
-                        <i class="ph-bold ph-lock-key text-2xl mr-3 text-ucl-accent"></i> Admin Access
+                        <i class="ph-bold ph-lock-key text-2xl mr-3 text-ucl-accent animate-pulse"></i> Admin Access
                     </h2>
                     <form id="admin-auth-form" class="space-y-4">
                         <input type="password" id="admin-password" placeholder="Enter Admin Password" required
@@ -304,25 +447,28 @@
                 <!-- Admin Panel (Hidden Initially) -->
                 <div id="admin-panel" class="space-y-8 hidden w-full">
                     <!-- Current Tournament Status -->
-                    <div class="stat-card p-8 w-full">
+                    <div class="stat-card stat-card-enhanced p-8 w-full">
                         <h3 class="text-xl font-bold text-white section-header-bg p-4 rounded-xl mb-6 flex items-center">
-                            <i class="ph-bold ph-trophy mr-3 text-ucl-accent"></i> Current Tournament
+                            <i class="ph-bold ph-trophy mr-3 text-ucl-accent animate-pulse"></i> Current Tournament
                         </h3>
                         <div id="current-tournament-status" class="space-y-4 w-full">
-                            <div class="text-center py-8 text-blue-200">Loading tournament status...</div>
+                            <div class="text-center py-8 text-blue-200">
+                                <div class="loading-spinner mx-auto mb-4"></div>
+                                Loading tournament status...
+                            </div>
                         </div>
                     </div>
 
                     <!-- Start New Tournament -->
-                    <div class="stat-card p-8 w-full">
+                    <div class="stat-card stat-card-enhanced p-8 w-full">
                         <h3 class="text-xl font-bold text-white section-header-bg p-4 rounded-xl mb-6">Start New Tournament</h3>
                         <form id="start-tournament-form" class="space-y-6 w-full">
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
                                 <div>
                                     <label class="block text-sm font-semibold text-blue-200 mb-2">Tournament Type</label>
-                                    <select id="tournament-type" class="w-full p-3 bg-blue-900/50 border-2 border-blue-700 rounded-lg text-white">
-                                        <option value="league">League Tournament</option>
-                                        <option value="group_knockout">Group Stage & Knockout</option>
+                                    <select id="tournament-type" class="w-full p-3 bg-blue-900/50 border-2 border-blue-700 rounded-lg text-white cursor-pointer">
+                                        <option value="league">🏆 League Tournament</option>
+                                        <option value="group_knockout">🌍 Group Stage & Knockout</option>
                                     </select>
                                 </div>
                                 
@@ -333,7 +479,7 @@
                                 
                                 <div id="group-stage-options" class="hidden">
                                     <label class="block text-sm font-semibold text-blue-200 mb-2">Number of Groups</label>
-                                    <input type="number" id="groups-count" value="4" min="1" class="w-full p-3 bg-blue-900/50 border-2 border-blue-700 rounded-lg text-white">
+                                    <input type="number" id="groups-count" value="4" min="2" max="8" class="w-full p-3 bg-blue-900/50 border-2 border-blue-700 rounded-lg text-white">
                                 </div>
                                 
                                 <div>
@@ -377,17 +523,17 @@ Brentford : @asim
                     </div>
 
                     <!-- Tournament News -->
-                    <div class="stat-card p-8 w-full">
+                    <div class="stat-card stat-card-enhanced p-8 w-full">
                         <h3 class="text-xl font-bold text-white section-header-bg p-4 rounded-xl mb-6 flex items-center">
                             <i class="ph-bold ph-megaphone mr-3 text-ucl-accent"></i> Tournament News
                         </h3>
                         <div class="space-y-4">
-                            <textarea id="admin-news-input" rows="4" placeholder="Enter tournament news here..." class="w-full p-4 bg-blue-900/50 border-2 border-blue-700 rounded-xl text-white"></textarea>
+                            <textarea id="admin-news-input" rows="4" placeholder="Enter tournament news here... (e.g., 'Man City qualifies for semifinals!')" class="w-full p-4 bg-blue-900/50 border-2 border-blue-700 rounded-xl text-white placeholder-blue-300"></textarea>
                             <div class="flex flex-wrap gap-4">
-                                <button id="publish-news-btn" class="flex-1 p-4 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-bold rounded-xl hover:from-blue-700 hover:to-cyan-700 transition-all">
+                                <button id="publish-news-btn" class="flex-1 p-4 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-bold rounded-xl hover:from-blue-700 hover:to-cyan-700 transition-all transform hover:scale-105">
                                     <i class="ph-bold ph-paper-plane-tilt mr-2"></i> PUBLISH NEWS
                                 </button>
-                                <button id="clear-news-btn" class="flex-1 p-4 bg-gradient-to-r from-red-600 to-pink-600 text-white font-bold rounded-xl hover:from-red-700 hover:to-pink-700 transition-all">
+                                <button id="clear-news-btn" class="flex-1 p-4 bg-gradient-to-r from-red-600 to-pink-600 text-white font-bold rounded-xl hover:from-red-700 hover:to-pink-700 transition-all transform hover:scale-105">
                                     <i class="ph-bold ph-trash mr-2"></i> CLEAR NEWS
                                 </button>
                             </div>
@@ -395,13 +541,14 @@ Brentford : @asim
                     </div>
 
                     <!-- Upload Match Results -->
-                    <div class="stat-card p-8 w-full">
+                    <div class="stat-card stat-card-enhanced p-8 w-full">
                         <h3 class="text-xl font-bold text-white section-header-bg p-4 rounded-xl mb-6 flex items-center">
                             <i class="ph-bold ph-upload-simple mr-3 text-ucl-accent"></i> Upload Match Results
                         </h3>
                         <div id="admin-results-content">
                             <div class="text-center py-8 text-blue-200">
-                                Select an active tournament above to load results panel.
+                                <i class="ph-bold ph-info text-4xl mb-3"></i>
+                                <p>Select an active tournament above to load results panel.</p>
                             </div>
                         </div>
                     </div>
@@ -410,18 +557,18 @@ Brentford : @asim
 
             <!-- Fixtures Tab -->
             <div id="fixtures" class="tab-pane space-y-8 w-full">
-                <div class="stat-card p-8 w-full">
+                <div class="stat-card stat-card-enhanced p-8 w-full">
                     <h2 id="fixtures-header" class="text-2xl font-bold text-white section-header-bg p-4 rounded-xl mb-6 flex items-center">
                         <i class="ph-bold ph-calendar-check text-2xl mr-3 text-ucl-accent"></i> Tournament Fixtures
                     </h2>
                     
-                    <div id="group-tabs-container" class="mb-6 hidden bg-blue-900/50 p-2 rounded-xl w-full">
+                    <div id="group-tabs-container" class="mb-6 hidden bg-blue-900/50 p-3 rounded-xl w-full">
                         <!-- Group tabs will be generated here -->
                     </div>
 
                     <div id="fixtures-content" class="w-full">
                         <div class="text-center py-12">
-                            <i class="ph-bold ph-calendar-blank text-5xl text-blue-400 mb-4"></i>
+                            <i class="ph-bold ph-calendar-blank text-5xl text-blue-400 mb-4 animate-pulse"></i>
                             <p class="text-xl text-blue-200">Tournament fixtures will appear here once the schedule is generated.</p>
                         </div>
                     </div>
@@ -430,14 +577,14 @@ Brentford : @asim
 
             <!-- Points Table Tab -->
             <div id="points" class="tab-pane space-y-8 hidden w-full">
-                <div class="stat-card p-8 w-full">
+                <div class="stat-card stat-card-enhanced p-8 w-full">
                     <h2 id="points-header" class="text-2xl font-bold text-white section-header-bg p-4 rounded-xl mb-6 flex items-center">
                         <i class="ph-bold ph-list-numbers text-2xl mr-3 text-ucl-accent"></i> Points Table
                     </h2>
                     
                     <div id="points-table-content" class="overflow-x-auto w-full">
                         <div class="text-center py-12">
-                            <i class="ph-bold ph-table text-5xl text-blue-400 mb-4"></i>
+                            <i class="ph-bold ph-table text-5xl text-blue-400 mb-4 animate-pulse"></i>
                             <p class="text-xl text-blue-200">Upload results in the Admin tab to populate the points table.</p>
                         </div>
                     </div>
@@ -446,50 +593,58 @@ Brentford : @asim
 
             <!-- Stats Tab -->
             <div id="stats" class="tab-pane space-y-8 hidden w-full">
-                <div class="stat-card p-8 w-full">
+                <div class="stat-card stat-card-enhanced p-8 w-full">
                     <h2 class="text-2xl font-bold text-white section-header-bg p-4 rounded-xl mb-6 flex items-center">
                         <i class="ph-bold ph-chart-line text-2xl mr-3 text-ucl-accent"></i> Tournament Statistics
                     </h2>
                     
                     <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 w-full">
                         <!-- Golden Boot -->
-                        <div class="bg-gradient-to-br from-blue-900/80 to-blue-800/80 p-6 rounded-2xl border-2 border-yellow-500/30">
+                        <div class="bg-gradient-to-br from-blue-900/80 to-blue-800/80 p-6 rounded-2xl border-2 border-yellow-500/30 hover:border-yellow-500/60 transition-all">
                             <h4 class="font-bold text-white text-lg mb-4 flex items-center">
-                                <i class="ph-bold ph-football mr-2 text-yellow-400"></i> GOLDEN BOOT 🏆
+                                <i class="ph-bold ph-football mr-2 text-yellow-400 text-2xl"></i> GOLDEN BOOT 🏆
                             </h4>
                             <ul id="scorers-list" class="space-y-3"></ul>
                         </div>
 
                         <!-- Best Defense -->
-                        <div class="bg-gradient-to-br from-blue-900/80 to-blue-800/80 p-6 rounded-2xl border-2 border-blue-500/30">
-                            <h4 class="font-bold text-white text-lg mb-4 flex items-center">
-                                <i class="ph-bold ph-shield-check mr-2 text-blue-400"></i> BEST DEFENSE 🛡️
+                        <div class="bg-gradient-to-br from-blue-900/80 to-blue-800/80 p-6 rounded-2xl border-2 border-blue-500/30 hover:border-blue-500/60 transition-all">
+                            <h4 class="font-bold text-white text-lg mb-4 flex-items-center">
+                                <i class="ph-bold ph-shield-check mr-2 text-blue-400 text-2xl"></i> BEST DEFENSE 🛡️
                             </h4>
                             <ul id="defense-list" class="space-y-3"></ul>
                         </div>
 
                         <!-- Top Passers -->
-                        <div class="bg-gradient-to-br from-blue-900/80 to-blue-800/80 p-6 rounded-2xl border-2 border-green-500/30">
+                        <div class="bg-gradient-to-br from-blue-900/80 to-blue-800/80 p-6 rounded-2xl border-2 border-green-500/30 hover:border-green-500/60 transition-all">
                             <h4 class="font-bold text-white text-lg mb-4 flex items-center">
-                                <i class="ph-bold ph-arrows-left-right mr-2 text-green-400"></i> TOP PASSERS 🎯
+                                <i class="ph-bold ph-arrows-left-right mr-2 text-green-400 text-2xl"></i> TOP PASSERS 🎯
                             </h4>
                             <ul id="passers-list" class="space-y-3"></ul>
                         </div>
 
                         <!-- Top Tacklers -->
-                        <div class="bg-gradient-to-br from-blue-900/80 to-blue-800/80 p-6 rounded-2xl border-2 border-red-500/30">
+                        <div class="bg-gradient-to-br from-blue-900/80 to-blue-800/80 p-6 rounded-2xl border-2 border-red-500/30 hover:border-red-500/60 transition-all">
                             <h4 class="font-bold text-white text-lg mb-4 flex items-center">
-                                <i class="ph-bold ph-sword mr-2 text-red-400"></i> TOP TACKLERS ⚔️
+                                <i class="ph-bold ph-sword mr-2 text-red-400 text-2xl"></i> TOP TACKLERS ⚔️
                             </h4>
                             <ul id="tacklers-list" class="space-y-3"></ul>
                         </div>
 
                         <!-- Top Savers -->
-                        <div class="bg-gradient-to-br from-blue-900/80 to-blue-800/80 p-6 rounded-2xl border-2 border-cyan-500/30">
+                        <div class="bg-gradient-to-br from-blue-900/80 to-blue-800/80 p-6 rounded-2xl border-2 border-cyan-500/30 hover:border-cyan-500/60 transition-all">
                             <h4 class="font-bold text-white text-lg mb-4 flex items-center">
-                                <i class="ph-bold ph-hand mr-2 text-cyan-400"></i> TOP SAVERS 🧤
+                                <i class="ph-bold ph-hand mr-2 text-cyan-400 text-2xl"></i> TOP SAVERS 🧤
                             </h4>
                             <ul id="savers-list" class="space-y-3"></ul>
+                        </div>
+                        
+                        <!-- Fair Play -->
+                        <div class="bg-gradient-to-br from-blue-900/80 to-blue-800/80 p-6 rounded-2xl border-2 border-purple-500/30 hover:border-purple-500/60 transition-all">
+                            <h4 class="font-bold text-white text-lg mb-4 flex items-center">
+                                <i class="ph-bold ph-heart mr-2 text-purple-400 text-2xl"></i> FAIR PLAY 🤝
+                            </h4>
+                            <ul id="fairplay-list" class="space-y-3"></ul>
                         </div>
                     </div>
                     
@@ -531,7 +686,7 @@ Brentford : @asim
         let tournamentData = null;
         let activeGroup = null;
         
-        // Team Logo Mapping
+        // Default team logos mapping
         const TEAM_LOGOS = {
             'Manchester United': 'https://crests.football-data.org/66.png',
             'Manchester City': 'https://crests.football-data.org/65.png',
@@ -552,17 +707,36 @@ Brentford : @asim
         };
 
         // ========== UTILITY FUNCTIONS ==========
+        const showLoading = (show) => {
+            const overlay = document.getElementById('loading-overlay');
+            if (show) {
+                overlay.classList.remove('hidden');
+            } else {
+                overlay.classList.add('hidden');
+            }
+        };
+
         const showMessage = (elementId, message, isError = true) => {
             const el = document.getElementById(elementId);
             if (!el) return;
             el.textContent = message;
-            el.className = `text-sm mt-2 text-center ${isError ? 'text-red-400' : 'text-green-400'}`;
-            setTimeout(() => el.textContent = '', 5000);
+            el.className = `text-sm mt-2 text-center ${isError ? 'text-red-400' : 'text-green-400'} animate-pulse`;
+            setTimeout(() => {
+                if (el.textContent === message) {
+                    el.textContent = '';
+                }
+            }, 5000);
         };
 
         const getTeamLogoHtml = (teamName, sizeClass = 'w-8 h-8') => {
-            const logoUrl = TEAM_LOGOS[teamName] || 'https://cdn-icons-png.flaticon.com/512/53/53254.png';
-            return `<img src="${logoUrl}" alt="${teamName}" class="${sizeClass} object-contain mr-2" onerror="this.src='https://cdn-icons-png.flaticon.com/512/53/53254.png'">`;
+            if (!teamName || teamName.startsWith('Winner of') || teamName.startsWith('TBD')) {
+                return `<div class="${sizeClass} bg-gradient-to-br from-gray-600 to-gray-800 rounded-full flex items-center justify-center mr-2">
+                            <i class="ph-bold ph-question text-white text-xs"></i>
+                        </div>`;
+            }
+            const logoUrl = TEAM_LOGOS[teamName] || `https://ui-avatars.com/api/?background=0066ff&color=fff&name=${encodeURIComponent(teamName.substring(0,2))}`;
+            return `<img src="${logoUrl}" alt="${teamName}" class="${sizeClass} object-contain rounded-full mr-2" 
+                        onerror="this.src='https://ui-avatars.com/api/?background=0066ff&color=fff&name=${encodeURIComponent(teamName.substring(0,2))}'">`;
         };
 
         const shuffleArray = (array) => {
@@ -574,26 +748,63 @@ Brentford : @asim
         };
 
         const getPlayerName = (teamName, players) => {
-            if (!teamName || teamName.startsWith('Winner of') || teamName.startsWith('TBD Rank')) {
+            if (!teamName || teamName.startsWith('Winner of') || teamName.startsWith('TBD')) {
                 return '';
             }
             const playerName = players && players[teamName];
             if (playerName) {
-                return `<span class="text-blue-300 text-xs ml-1">(${playerName})</span>`;
+                return `<span class="text-cyan-300 text-xs ml-1 font-mono">${playerName}</span>`;
             }
             return '';
         };
 
-        // ========== WELCOME SCREEN HANDLER ==========
-        document.getElementById('enter-app-btn').addEventListener('click', () => {
-            document.getElementById('welcome-screen').style.opacity = '0';
-            setTimeout(() => {
-                document.getElementById('welcome-screen').classList.add('hidden');
-                document.getElementById('main-app').classList.remove('hidden');
-                document.getElementById('main-app').classList.add('fade-in');
-                initializeApp();
-            }, 500);
-        });
+        // ========== RANDOM KNOCKOUT DRAW FUNCTION ==========
+        const generateRandomKnockoutDraw = (qualifiedTeams, groupsInfo) => {
+            // qualifiedTeams is array of team names
+            const shuffled = shuffleArray([...qualifiedTeams]);
+            const knockoutMatches = [];
+            
+            // Create random pairings
+            for (let i = 0; i < shuffled.length; i += 2) {
+                if (i + 1 < shuffled.length) {
+                    // Randomly decide home/away
+                    const home = shuffled[i];
+                    const away = shuffled[i + 1];
+                    // 50% chance to swap
+                    if (Math.random() > 0.5) {
+                        knockoutMatches.push({ home: away, away: home });
+                    } else {
+                        knockoutMatches.push({ home: home, away: away });
+                    }
+                }
+            }
+            
+            return knockoutMatches;
+        };
+
+        // ========== GENERATE KNOCKOUT BRACKET ==========
+        const generateKnockoutBracket = (qualifiedTeams, startDate, roundNumber) => {
+            const matches = generateRandomKnockoutDraw(qualifiedTeams, null);
+            const roundName = matches.length === 8 ? 'Round of 16' : 
+                             matches.length === 4 ? 'Quarter-Finals' :
+                             matches.length === 2 ? 'Semi-Finals' : 'Final';
+            
+            const knockoutRound = {
+                round: roundNumber,
+                date: startDate,
+                matches: matches.map((match, idx) => ({
+                    id: `KO_${roundNumber}_${idx}`,
+                    home: match.home,
+                    away: match.away,
+                    homeScore: null,
+                    awayScore: null,
+                    group: roundName,
+                    knockout: true
+                }))
+            };
+            
+            return knockoutRound;
+        };
 
         // ========== TOURNAMENT SCHEDULING ==========
         const generateRoundRobinMatches = (teams, roundOffset, leagueRoundStart) => {
@@ -619,14 +830,7 @@ Brentford : @asim
                             home: home,
                             away: away,
                             homeScore: null,
-                            awayScore: null,
-                            // 6 STATS FIELDS FOR BOTH TEAMS
-                            homePasses: null,
-                            homeTackles: null,
-                            homeSaves: null,
-                            awayPasses: null,
-                            awayTackles: null,
-                            awaySaves: null
+                            awayScore: null
                         });
                     }
                 }
@@ -650,17 +854,16 @@ Brentford : @asim
             return roundMatches;
         };
 
-        // ========== RESTORED GROUP STAGE & KNOCKOUT LOGIC ==========
         const generateGroupKnockoutSchedule = (teams, groupsCount, startDateStr) => {
-            // 1. Assign Teams to Groups
-            const groupSize = teams.length / groupsCount;
-            if (groupSize % 1 !== 0) return { schedule: [], groups: {} };
+            // 1. Assign Teams to Groups (perfectly equal distribution)
+            const teamsPerGroup = teams.length / groupsCount;
+            if (teamsPerGroup % 1 !== 0) return { schedule: [], groups: {} };
             
             const shuffledTeams = shuffleArray([...teams]);
             const groups = {};
             for (let i = 0; i < groupsCount; i++) {
                 const groupName = `Group ${String.fromCharCode(65 + i)}`;
-                groups[groupName] = shuffledTeams.slice(i * groupSize, (i + 1) * groupSize);
+                groups[groupName] = shuffledTeams.slice(i * teamsPerGroup, (i + 1) * teamsPerGroup);
             }
             
             // 2. Generate Group Stage Matches (Round Robin in each group)
@@ -695,8 +898,11 @@ Brentford : @asim
             // Sort group stage schedule by round number
             groupStageSchedule.sort((a, b) => a.round - b.round);
             
-            // Assign dates to group stage (one round per day)
+            // Assign dates to group stage
             let currentDate = new Date(startDateStr);
+            if (isNaN(currentDate.getTime())) {
+                currentDate = new Date();
+            }
             const groupStageDated = [];
             
             groupStageSchedule.forEach((round, index) => {
@@ -708,62 +914,7 @@ Brentford : @asim
                 });
             });
 
-            // 3. Prepare Knockout Template
-            let knockoutScheduleTemplate = [];
-            let qualifyingTeamsCount;
-            let koRoundCounter = groupStageDated.length > 0 ? groupStageDated[groupStageDated.length - 1].round : 0;
-
-            if (teams.length >= 16) {
-                qualifyingTeamsCount = 8;
-                knockoutScheduleTemplate = [
-                    { round: ++koRoundCounter, name: 'Quarter-Finals', matches: 4 },
-                    { round: ++koRoundCounter, name: 'Semi-Finals', matches: 2 },
-                    { round: ++koRoundCounter, name: 'Final', matches: 1 }
-                ];
-            } else {
-                qualifyingTeamsCount = 4;
-                knockoutScheduleTemplate = [
-                    { round: ++koRoundCounter, name: 'Semi-Finals', matches: 2 },
-                    { round: ++koRoundCounter, name: 'Final', matches: 1 }
-                ];
-            }
-            
-            let matchIdCounter = 0;
-            const lastGroupMatchDate = groupStageDated.length > 0 ? 
-                groupStageDated[groupStageDated.length - 1].date : startDateStr;
-            let knockoutDate = new Date(lastGroupMatchDate);
-            knockoutDate.setDate(knockoutDate.getDate() + 1);
-            
-            knockoutScheduleTemplate.forEach(roundTemplate => {
-                const matches = [];
-                const stageName = roundTemplate.name;
-                for (let i = 0; i < roundTemplate.matches; i++) {
-                    const matchName = roundTemplate.matches > 1 ? `${stageName} Match ${i + 1}` : 'Final';
-                    matches.push({
-                        id: `KNOCKOUT-${roundTemplate.round}-${matchIdCounter++}`,
-                        home: `Winner of ${matchName} Home`,
-                        away: `Winner of ${matchName} Away`,
-                        homeScore: null,
-                        awayScore: null,
-                        homePasses: null,
-                        homeTackles: null,
-                        homeSaves: null,
-                        awayPasses: null,
-                        awayTackles: null,
-                        awaySaves: null,
-                        group: stageName,
-                        knockout: true
-                    });
-                }
-                groupStageDated.push({
-                    round: roundTemplate.round,
-                    date: knockoutDate.toISOString().split('T')[0],
-                    matches: matches
-                });
-                knockoutDate.setDate(knockoutDate.getDate() + 1);
-            });
-
-            return { schedule: groupStageDated, groups: groups, qualifiers: qualifyingTeamsCount };
+            return { schedule: groupStageDated, groups: groups, teamsPerGroup: teamsPerGroup };
         };
 
         const generateLeagueSchedule = (teams, numRounds, startDateStr) => {
@@ -789,8 +940,11 @@ Brentford : @asim
                 });
             }
             
-            // Assign dates (one round per day)
+            // Assign dates
             let currentDate = new Date(startDateStr);
+            if (isNaN(currentDate.getTime())) {
+                currentDate = new Date();
+            }
             const datedSchedule = [];
             
             fullSchedule.forEach((round, index) => {
@@ -803,6 +957,107 @@ Brentford : @asim
             });
             
             return datedSchedule;
+        };
+
+        // ========== CALCULATE QUALIFIERS AND GENERATE KNOCKOUT ==========
+        const calculateAndGenerateKnockout = (tournament) => {
+            if (!tournament || tournament.type !== 'group_knockout' || !tournament.groups) return null;
+            
+            const standings = calculateStandings(tournament.teams, tournament.schedule, tournament.groups);
+            const qualifiers = [];
+            
+            // Get top 2 from each group
+            for (const groupName in tournament.groups) {
+                const groupStandings = standings.byGroup[groupName] || [];
+                const top2 = groupStandings.slice(0, 2);
+                qualifiers.push(...top2.map(team => team.team));
+            }
+            
+            if (qualifiers.length === 0) return null;
+            
+            // Generate knockout matches with random draw
+            const lastGroupDate = tournament.schedule[tournament.schedule.length - 1]?.date || new Date().toISOString().split('T')[0];
+            let knockoutDate = new Date(lastGroupDate);
+            knockoutDate.setDate(knockoutDate.getDate() + 2);
+            
+            const knockoutMatches = [];
+            let matchIdCounter = 0;
+            let roundCounter = tournament.schedule.length > 0 ? tournament.schedule[tournament.schedule.length - 1].round : 0;
+            
+            // Determine number of rounds based on qualifiers
+            let rounds = [];
+            if (qualifiers.length === 16) {
+                rounds = ['Round of 16', 'Quarter-Finals', 'Semi-Finals', 'Final'];
+            } else if (qualifiers.length === 8) {
+                rounds = ['Quarter-Finals', 'Semi-Finals', 'Final'];
+            } else {
+                rounds = ['Semi-Finals', 'Final'];
+            }
+            
+            let currentQualifiers = [...qualifiers];
+            let currentDate = new Date(knockoutDate);
+            
+            for (let roundIdx = 0; roundIdx < rounds.length; roundIdx++) {
+                const roundName = rounds[roundIdx];
+                const matches = [];
+                
+                // Shuffle current qualifiers for random pairing
+                const shuffled = shuffleArray([...currentQualifiers]);
+                
+                for (let i = 0; i < shuffled.length; i += 2) {
+                    if (i + 1 < shuffled.length) {
+                        // Randomly decide home/away
+                        const home = shuffled[i];
+                        const away = shuffled[i + 1];
+                        matches.push({
+                            id: `KNOCKOUT_${roundCounter + roundIdx + 1}_${matchIdCounter++}`,
+                            home: home,
+                            away: away,
+                            homeScore: null,
+                            awayScore: null,
+                            group: roundName,
+                            knockout: true
+                        });
+                    }
+                }
+                
+                // Store winners for next round (to be filled after matches are played)
+                if (roundIdx < rounds.length - 1) {
+                    currentQualifiers = matches.map(() => `TBD_${roundName}`);
+                }
+                
+                knockoutMatches.push({
+                    round: roundCounter + roundIdx + 1,
+                    date: currentDate.toISOString().split('T')[0],
+                    matches: matches
+                });
+                
+                currentDate.setDate(currentDate.getDate() + 3);
+            }
+            
+            return knockoutMatches;
+        };
+
+        // ========== UPDATE KNOCKOUT WITH ACTUAL WINNERS ==========
+        const updateKnockoutWinners = (schedule, knockoutRounds) => {
+            if (!knockoutRounds || knockoutRounds.length === 0) return schedule;
+            
+            const newSchedule = [...schedule];
+            
+            for (let roundIdx = 0; roundIdx < knockoutRounds.length; roundIdx++) {
+                const round = knockoutRounds[roundIdx];
+                const existingRound = newSchedule.find(r => r.round === round.round);
+                
+                if (existingRound) {
+                    existingRound.matches = round.matches;
+                } else {
+                    newSchedule.push(round);
+                }
+            }
+            
+            // Sort by round number
+            newSchedule.sort((a, b) => a.round - b.round);
+            return newSchedule;
         };
 
         // ========== ADMIN FUNCTIONS ==========
@@ -821,20 +1076,20 @@ Brentford : @asim
                         <div class="text-xs text-green-400/70">Tournament Manager</div>
                     </div>
                 `;
-                showMessage('admin-auth-message', 'Admin access granted!', false);
+                showMessage('admin-auth-message', '✅ Admin access granted!', false);
                 
-                // Load admin data
                 if (tournamentData) {
                     renderAdminManagementPanel(tournamentData);
                     renderAdminResultsContent(tournamentData);
                 }
             } else {
-                showMessage('admin-auth-message', 'Incorrect password. Access denied.', true);
+                showMessage('admin-auth-message', '❌ Incorrect password. Access denied.', true);
             }
         };
 
         const handleStartTournament = async (e) => {
             e.preventDefault();
+            showLoading(true);
             
             const type = document.getElementById('tournament-type').value;
             const teamsCount = parseInt(document.getElementById('teams-count').value);
@@ -842,7 +1097,8 @@ Brentford : @asim
             const teamsAndPlayersRaw = document.getElementById('teams-and-players').value.trim();
             
             if (!teamsAndPlayersRaw) {
-                showMessage('start-message', 'Team and Player assignment list cannot be empty.', true);
+                showMessage('start-message', '❌ Team and Player assignment list cannot be empty.', true);
+                showLoading(false);
                 return;
             }
 
@@ -859,52 +1115,53 @@ Brentford : @asim
             });
 
             if (teams.length !== teamsCount) {
-                showMessage('start-message', `Team count (${teams.length}) must match Teams Count field (${teamsCount}).`, true);
+                showMessage('start-message', `❌ Team count (${teams.length}) must match Teams Count field (${teamsCount}).`, true);
+                showLoading(false);
                 return;
             }
 
             let scheduleData;
             let groupsData = null;
             let numRounds = 0;
-            let knockoutQualifiers = 0;
-
-            if (type === 'league') {
-                numRounds = parseInt(document.getElementById('num-rounds').value);
-                scheduleData = generateLeagueSchedule(teams, numRounds, startDateStr);
-            } else {
-                const groupsCount = parseInt(document.getElementById('groups-count').value);
-                if (teamsCount % groupsCount !== 0 || groupsCount < 1) {
-                    showMessage('start-message', 'Teams must be evenly divisible by number of groups.', true);
-                    return;
-                }
-                
-                const knockoutResult = generateGroupKnockoutSchedule(teams, groupsCount, startDateStr);
-                scheduleData = knockoutResult.schedule;
-                groupsData = knockoutResult.groups;
-                knockoutQualifiers = knockoutResult.qualifiers;
-                activeGroup = Object.keys(groupsData).sort()[0] || null;
-            }
-
-            const tournamentDataToSave = {
-                type: type,
-                teams: teams,
-                players: players,
-                groups: groupsData,
-                numRoundsPerTeam: numRounds,
-                knockoutQualifiers: knockoutQualifiers,
-                startDate: startDateStr,
-                schedule: scheduleData,
-                organizerId: "ADMIN_USER",
-                lastUpdated: new Date().toISOString()
-            };
 
             try {
+                if (type === 'league') {
+                    numRounds = parseInt(document.getElementById('num-rounds').value);
+                    scheduleData = generateLeagueSchedule(teams, numRounds, startDateStr);
+                } else {
+                    const groupsCount = parseInt(document.getElementById('groups-count').value);
+                    if (teamsCount % groupsCount !== 0 || groupsCount < 1) {
+                        showMessage('start-message', `❌ Teams must be evenly divisible by number of groups. ${teamsCount} teams cannot be divided into ${groupsCount} groups equally.`, true);
+                        showLoading(false);
+                        return;
+                    }
+                    
+                    const knockoutResult = generateGroupKnockoutSchedule(teams, groupsCount, startDateStr);
+                    scheduleData = knockoutResult.schedule;
+                    groupsData = knockoutResult.groups;
+                    activeGroup = Object.keys(groupsData).sort()[0] || null;
+                }
+
+                const tournamentDataToSave = {
+                    type: type,
+                    teams: teams,
+                    players: players,
+                    groups: groupsData,
+                    numRoundsPerTeam: numRounds,
+                    startDate: startDateStr,
+                    schedule: scheduleData,
+                    organizerId: "ADMIN_USER",
+                    lastUpdated: new Date().toISOString()
+                };
+
                 await tournamentRef.set(tournamentDataToSave);
-                showMessage('start-message', `Tournament started with ${scheduleData.length} matchdays!`, false);
+                showMessage('start-message', `✅ Tournament started with ${scheduleData.length} matchdays!`, false);
                 switchTab('fixtures');
             } catch (error) {
                 console.error("Error saving tournament:", error);
-                showMessage('start-message', 'Failed to save tournament data.', true);
+                showMessage('start-message', '❌ Failed to save tournament data. Check console for details.', true);
+            } finally {
+                showLoading(false);
             }
         };
 
@@ -915,14 +1172,6 @@ Brentford : @asim
             
             const homeScore = parseInt(form.querySelector('.score-input-home').value) || 0;
             const awayScore = parseInt(form.querySelector('.score-input-away').value) || 0;
-            // HOME TEAM STATS
-            const homePasses = parseInt(form.querySelector('.home-passes-input').value) || 0;
-            const homeTackles = parseInt(form.querySelector('.home-tackles-input').value) || 0;
-            const homeSaves = parseInt(form.querySelector('.home-saves-input').value) || 0;
-            // AWAY TEAM STATS
-            const awayPasses = parseInt(form.querySelector('.away-passes-input').value) || 0;
-            const awayTackles = parseInt(form.querySelector('.away-tackles-input').value) || 0;
-            const awaySaves = parseInt(form.querySelector('.away-saves-input').value) || 0;
 
             if (!tournamentData) {
                 alert('No active tournament data found.');
@@ -938,13 +1187,6 @@ Brentford : @asim
                     if (match.id === matchId) {
                         match.homeScore = homeScore;
                         match.awayScore = awayScore;
-                        // UPDATE ALL 6 STATS FIELDS
-                        match.homePasses = homePasses;
-                        match.homeTackles = homeTackles;
-                        match.homeSaves = homeSaves;
-                        match.awayPasses = awayPasses;
-                        match.awayTackles = awayTackles;
-                        match.awaySaves = awaySaves;
                         found = true;
                     }
                     return match;
@@ -959,15 +1201,52 @@ Brentford : @asim
                     });
 
                     const btn = form.querySelector('button[type="submit"]');
-                    btn.innerHTML = `<i class="ph-bold ph-check text-lg"></i>`;
+                    const originalHtml = btn.innerHTML;
+                    btn.innerHTML = `<i class="ph-bold ph-check-circle text-lg"></i> Saved!`;
                     btn.classList.replace('bg-blue-600', 'bg-green-600');
                     setTimeout(() => {
-                        btn.innerHTML = `<i class="ph-bold ph-floppy-disk text-lg"></i>`;
+                        btn.innerHTML = originalHtml;
                         btn.classList.replace('bg-green-600', 'bg-blue-600');
-                    }, 1000);
+                    }, 1500);
+                    
+                    showMessage('admin-auth-message', '✅ Result saved successfully!', false);
+                    
+                    // After saving, check if group stage is complete and generate knockout
+                    await checkAndGenerateKnockout();
                 } catch (error) {
                     console.error("Update error:", error);
                     alert('Failed to save result.');
+                }
+            }
+        };
+        
+        // Check if group stage is complete and generate knockout matches
+        const checkAndGenerateKnockout = async () => {
+            if (!tournamentData || tournamentData.type !== 'group_knockout') return;
+            
+            // Check if all group stage matches are played
+            let allGroupMatchesPlayed = true;
+            for (const round of tournamentData.schedule) {
+                for (const match of round.matches) {
+                    if (!match.knockout && (match.homeScore === null || match.homeScore === undefined)) {
+                        allGroupMatchesPlayed = false;
+                        break;
+                    }
+                }
+                if (!allGroupMatchesPlayed) break;
+            }
+            
+            if (allGroupMatchesPlayed && (!tournamentData.knockoutGenerated)) {
+                // Generate knockout matches
+                const knockoutMatches = calculateAndGenerateKnockout(tournamentData);
+                if (knockoutMatches && knockoutMatches.length > 0) {
+                    const updatedSchedule = updateKnockoutWinners(tournamentData.schedule, knockoutMatches);
+                    await tournamentRef.update({ 
+                        schedule: updatedSchedule,
+                        knockoutGenerated: true,
+                        lastUpdated: new Date().toISOString()
+                    });
+                    showMessage('admin-auth-message', '✅ Group stage complete! Knockout matches have been generated with random draw!', false);
                 }
             }
         };
@@ -975,17 +1254,12 @@ Brentford : @asim
         // ========== STATISTICS CALCULATIONS ==========
         const calculateStandings = (teams, scheduleData, groups = {}) => {
             const standings = {};
-            const stats = {
-                passes: {},
-                tackles: {},
-                saves: {}
-            };
 
-            // Initialize standings with group information
+            if (!teams) return { overall: [], byGroup: {}, stats: {} };
+
             teams.forEach(team => {
-                // Find which group this team belongs to
                 let groupName = 'Overall';
-                if (groups) {
+                if (groups && Object.keys(groups).length > 0) {
                     for (const group in groups) {
                         if (groups[group].includes(team)) {
                             groupName = group;
@@ -998,24 +1272,12 @@ Brentford : @asim
                     team: team,
                     group: groupName,
                     P: 0, W: 0, D: 0, L: 0,
-                    GF: 0, GA: 0, GD: 0, Pts: 0,
-                    passes: 0,
-                    tackles: 0,
-                    saves: 0
+                    GF: 0, GA: 0, GD: 0, Pts: 0
                 };
-                
-                stats.passes[team] = 0;
-                stats.tackles[team] = 0;
-                stats.saves[team] = 0;
             });
 
-            if (!scheduleData) return { 
-                overall: [], 
-                byGroup: {}, 
-                stats: stats 
-            };
+            if (!scheduleData) return { overall: Object.values(standings), byGroup: {}, stats: {} };
 
-            // Process matches
             scheduleData.forEach(round => {
                 round.matches.forEach(match => {
                     const homeTeam = match.home;
@@ -1030,17 +1292,13 @@ Brentford : @asim
 
                     if (!home || !away) return;
 
-                    // Update match counts
                     home.P++;
                     away.P++;
-
-                    // Update goals
                     home.GF += homeScore;
                     home.GA += awayScore;
                     away.GF += awayScore;
                     away.GA += homeScore;
 
-                    // Update results and points
                     if (homeScore > awayScore) {
                         home.W++; home.Pts += 3;
                         away.L++;
@@ -1051,43 +1309,13 @@ Brentford : @asim
                         home.D++; home.Pts += 1;
                         away.D++; away.Pts += 1;
                     }
-                    
-                    // HOME TEAM STATS
-                    if (match.homePasses) {
-                        home.passes += match.homePasses;
-                        stats.passes[homeTeam] += match.homePasses;
-                    }
-                    if (match.homeTackles) {
-                        home.tackles += match.homeTackles;
-                        stats.tackles[homeTeam] += match.homeTackles;
-                    }
-                    if (match.homeSaves) {
-                        home.saves += match.homeSaves;
-                        stats.saves[homeTeam] += match.homeSaves;
-                    }
-
-                    // AWAY TEAM STATS
-                    if (match.awayPasses) {
-                        away.passes += match.awayPasses;
-                        stats.passes[awayTeam] += match.awayPasses;
-                    }
-                    if (match.awayTackles) {
-                        away.tackles += match.awayTackles;
-                        stats.tackles[awayTeam] += match.awayTackles;
-                    }
-                    if (match.awaySaves) {
-                        away.saves += match.awaySaves;
-                        stats.saves[awayTeam] += match.awaySaves;
-                    }
                 });
             });
 
-            // Calculate GD
             Object.values(standings).forEach(team => {
                 team.GD = team.GF - team.GA;
             });
 
-            // Sort overall standings
             const overallStandings = Object.values(standings).sort((a, b) => {
                 if (b.Pts !== a.Pts) return b.Pts - a.Pts;
                 if (b.GD !== a.GD) return b.GD - a.GD;
@@ -1095,7 +1323,6 @@ Brentford : @asim
                 return a.team.localeCompare(b.team);
             });
 
-            // Group standings - FIXED: Properly group by team.group property
             const standingsByGroup = {};
             overallStandings.forEach(team => {
                 const groupName = team.group;
@@ -1105,7 +1332,6 @@ Brentford : @asim
                 standingsByGroup[groupName].push(team);
             });
 
-            // Sort each group's standings
             for (const groupName in standingsByGroup) {
                 standingsByGroup[groupName].sort((a, b) => {
                     if (b.Pts !== a.Pts) return b.Pts - a.Pts;
@@ -1115,11 +1341,7 @@ Brentford : @asim
                 });
             }
 
-            return { 
-                overall: overallStandings, 
-                byGroup: standingsByGroup, 
-                stats: stats 
-            };
+            return { overall: overallStandings, byGroup: standingsByGroup };
         };
 
         // ========== RENDERING FUNCTIONS ==========
@@ -1127,31 +1349,25 @@ Brentford : @asim
             const container = document.getElementById('news-strip-container');
             const newsText = document.getElementById('news-text');
             
-            const visibleTabs = ['fixtures', 'points', 'stats'];
-            
-            if (news && news.trim() !== "" && visibleTabs.includes(currentTab)) {
-                newsText.innerHTML = news;
+            if (news && news.trim() !== "") {
+                newsText.innerHTML = `<i class="ph-bold ph-newspaper mr-2"></i> ${news}`;
                 container.classList.remove('hidden');
-                // Cache news for faster loading
                 localStorage.setItem('tournament_news', news);
-            } else if (visibleTabs.includes(currentTab)) {
-                // Try cached news
+            } else {
                 const cachedNews = localStorage.getItem('tournament_news');
                 if (cachedNews && cachedNews.trim() !== "") {
-                    newsText.innerHTML = cachedNews;
+                    newsText.innerHTML = `<i class="ph-bold ph-newspaper mr-2"></i> ${cachedNews}`;
                     container.classList.remove('hidden');
-                } else {
+                } else if (currentTab !== 'admin') {
                     container.classList.add('hidden');
                 }
-            } else {
-                container.classList.add('hidden');
             }
         };
 
         const renderAdminResultsContent = (tournament) => {
             const container = document.getElementById('admin-results-content');
             if (!isAdmin || !tournament || !tournament.schedule) {
-                container.innerHTML = '<div class="text-center py-8 text-blue-200">Generate a schedule above to start uploading results.</div>';
+                container.innerHTML = '<div class="text-center py-8 text-blue-200"><i class="ph-bold ph-info text-4xl mb-3"></i><p>Generate a schedule above to start uploading results.</p></div>';
                 return;
             }
 
@@ -1160,12 +1376,13 @@ Brentford : @asim
             
             tournament.schedule.forEach(round => {
                 const isKnockout = round.matches.some(m => m.knockout);
-                const roundType = isKnockout ? 'Knockout' : (round.matches[0]?.group ? 'Group Stage' : 'League');
+                const roundType = isKnockout ? '🏆 Knockout' : (round.matches[0]?.group ? '📋 Group Stage' : '📋 League');
                 
                 html += `
-                    <div class="bg-blue-900/30 p-4 rounded-xl mb-6">
-                        <h4 class="text-lg font-bold text-blue-200 mb-4">
-                            ${isKnockout ? round.matches[0]?.group : 'Matchday'} ${round.round} (${round.date}) - ${roundType}
+                    <div class="bg-gradient-to-br from-blue-900/40 to-blue-800/40 p-5 rounded-xl mb-6 border border-blue-700/50">
+                        <h4 class="text-lg font-bold text-cyan-300 mb-4 flex items-center">
+                            <i class="ph-bold ph-calendar mr-2"></i>
+                            ${roundType} Round ${round.round} - ${round.date}
                         </h4>
                         <div class="space-y-3">
                 `;
@@ -1175,74 +1392,38 @@ Brentford : @asim
                     const awayPlayer = getPlayerName(match.away, players);
                     
                     html += `
-                        <form data-match-id="${match.id}" class="match-update-form bg-blue-900/50 p-4 rounded-lg border border-blue-700/50">
-                            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-                                <!-- HOME TEAM -->
-                                <div class="flex-1 min-w-[200px]">
-                                    <div class="font-bold text-blue-100 text-sm mb-1">${match.home}${homePlayer}</div>
-                                    <div class="flex items-center space-x-2">
-                                        <input type="number" min="0" value="${match.homeScore || ''}" 
-                                               placeholder="0" 
-                                               class="score-input-home w-16 p-2 bg-blue-800 border border-blue-600 rounded text-center text-white">
-                                        <span class="text-blue-300 font-bold">vs</span>
-                                        <input type="number" min="0" value="${match.awayScore || ''}" 
-                                               placeholder="0" 
-                                               class="score-input-away w-16 p-2 bg-blue-800 border border-blue-600 rounded text-center text-white">
+                        <form data-match-id="${match.id}" class="match-update-form bg-blue-900/30 p-4 rounded-lg border border-blue-700/50 hover:border-cyan-500/50 transition-all">
+                            <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
+                                <div class="flex-1 flex items-center justify-end gap-3">
+                                    <div class="text-right">
+                                        <div class="font-bold text-cyan-100">${match.home}</div>
+                                        <div class="text-xs text-cyan-300">${homePlayer}</div>
+                                    </div>
+                                    ${getTeamLogoHtml(match.home, 'w-10 h-10')}
+                                </div>
+                                
+                                <div class="flex items-center gap-3">
+                                    <input type="number" min="0" value="${match.homeScore || ''}" 
+                                           placeholder="0" 
+                                           class="score-input-home w-20 p-3 bg-blue-800 border-2 border-blue-600 rounded-lg text-center text-white text-xl font-bold focus:border-cyan-400">
+                                    <span class="text-cyan-300 font-bold text-2xl">VS</span>
+                                    <input type="number" min="0" value="${match.awayScore || ''}" 
+                                           placeholder="0" 
+                                           class="score-input-away w-20 p-3 bg-blue-800 border-2 border-blue-600 rounded-lg text-center text-white text-xl font-bold focus:border-cyan-400">
+                                </div>
+                                
+                                <div class="flex-1 flex items-center gap-3">
+                                    ${getTeamLogoHtml(match.away, 'w-10 h-10')}
+                                    <div class="text-left">
+                                        <div class="font-bold text-cyan-100">${match.away}</div>
+                                        <div class="text-xs text-cyan-300">${awayPlayer}</div>
                                     </div>
                                 </div>
                                 
-                                <!-- AWAY TEAM -->
-                                <div class="flex-1 min-w-[200px]">
-                                    <div class="font-bold text-blue-100 text-sm mb-1">${match.away}${awayPlayer}</div>
-                                    <div class="text-blue-300 text-xs">${match.group || ''}</div>
-                                </div>
-                                
-                                <!-- STATS SECTION -->
-                                <div class="flex flex-wrap lg:flex-nowrap items-center gap-3">
-                                    <!-- HOME TEAM STATS -->
-                                    <div class="flex flex-col items-center border-r border-blue-700/50 pr-3">
-                                        <div class="text-xs text-green-300 mb-1">${match.home.split(' ')[0]} Passes</div>
-                                        <input type="number" min="0" value="${match.homePasses || ''}" 
-                                               class="home-passes-input match-stat-input bg-green-900/30 border border-green-600 rounded">
-                                    </div>
-                                    
-                                    <div class="flex flex-col items-center border-r border-blue-700/50 pr-3">
-                                        <div class="text-xs text-red-300 mb-1">${match.home.split(' ')[0]} Tackles</div>
-                                        <input type="number" min="0" value="${match.homeTackles || ''}" 
-                                               class="home-tackles-input match-stat-input bg-red-900/30 border border-red-600 rounded">
-                                    </div>
-                                    
-                                    <div class="flex flex-col items-center border-r border-blue-700/50 pr-3">
-                                        <div class="text-xs text-cyan-300 mb-1">${match.home.split(' ')[0]} Saves</div>
-                                        <input type="number" min="0" value="${match.homeSaves || ''}" 
-                                               class="home-saves-input match-stat-input bg-cyan-900/30 border border-cyan-600 rounded">
-                                    </div>
-                                    
-                                    <!-- AWAY TEAM STATS -->
-                                    <div class="flex flex-col items-center border-r border-blue-700/50 pr-3">
-                                        <div class="text-xs text-green-300 mb-1">${match.away.split(' ')[0]} Passes</div>
-                                        <input type="number" min="0" value="${match.awayPasses || ''}" 
-                                               class="away-passes-input match-stat-input bg-green-900/30 border border-green-600 rounded">
-                                    </div>
-                                    
-                                    <div class="flex flex-col items-center border-r border-blue-700/50 pr-3">
-                                        <div class="text-xs text-red-300 mb-1">${match.away.split(' ')[0]} Tackles</div>
-                                        <input type="number" min="0" value="${match.awayTackles || ''}" 
-                                               class="away-tackles-input match-stat-input bg-red-900/30 border border-red-600 rounded">
-                                    </div>
-                                    
-                                    <div class="flex flex-col items-center">
-                                        <div class="text-xs text-cyan-300 mb-1">${match.away.split(' ')[0]} Saves</div>
-                                        <input type="number" min="0" value="${match.awaySaves || ''}" 
-                                               class="away-saves-input match-stat-input bg-cyan-900/30 border border-cyan-600 rounded">
-                                    </div>
-                                    
-                                    <!-- SAVE BUTTON -->
-                                    <button type="submit" 
-                                            class="ml-2 p-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-all">
-                                        <i class="ph-bold ph-floppy-disk text-lg"></i>
-                                    </button>
-                                </div>
+                                <button type="submit" 
+                                        class="px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-bold rounded-lg transition-all transform hover:scale-105">
+                                    <i class="ph-bold ph-floppy-disk text-lg mr-2"></i> SAVE
+                                </button>
                             </div>
                         </form>
                     `;
@@ -1261,10 +1442,10 @@ Brentford : @asim
             const container = document.getElementById('current-tournament-status');
             if (!tournament) {
                 container.innerHTML = `
-                    <div class="p-6 bg-blue-900/30 rounded-xl border border-blue-700 text-center">
-                        <i class="ph-bold ph-trophy-simple text-4xl text-blue-400 mb-3"></i>
-                        <p class="font-bold text-blue-200">No Active Tournament</p>
-                        <p class="text-sm text-blue-300">Create a new tournament below</p>
+                    <div class="p-8 bg-gradient-to-br from-blue-900/30 to-blue-800/30 rounded-xl border border-blue-700 text-center">
+                        <i class="ph-bold ph-trophy-simple text-5xl text-blue-400 mb-4 animate-pulse"></i>
+                        <p class="font-bold text-cyan-200 text-lg">No Active Tournament</p>
+                        <p class="text-sm text-blue-300 mt-2">Create a new tournament using the form below</p>
                     </div>
                 `;
                 return;
@@ -1277,67 +1458,74 @@ Brentford : @asim
             const leader = standings.overall[0]?.team || 'N/A';
 
             container.innerHTML = `
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-                    <div class="bg-blue-900/30 p-4 rounded-lg">
-                        <div class="text-sm text-blue-300">Type</div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-gradient-to-br from-blue-900/50 to-blue-800/50 p-4 rounded-lg border border-blue-700">
+                        <div class="text-sm text-cyan-300">🏆 Type</div>
                         <div class="text-lg font-bold text-white">${tournament.type === 'league' ? 'League' : 'Group Stage + Knockout'}</div>
                     </div>
-                    <div class="bg-blue-900/30 p-4 rounded-lg">
-                        <div class="text-sm text-blue-300">Teams</div>
+                    <div class="bg-gradient-to-br from-blue-900/50 to-blue-800/50 p-4 rounded-lg border border-blue-700">
+                        <div class="text-sm text-cyan-300">⚽ Teams</div>
                         <div class="text-lg font-bold text-white">${tournament.teams.length}</div>
                     </div>
-                    <div class="bg-blue-900/30 p-4 rounded-lg">
-                        <div class="text-sm text-blue-300">Leader</div>
+                    <div class="bg-gradient-to-br from-blue-900/50 to-blue-800/50 p-4 rounded-lg border border-blue-700">
+                        <div class="text-sm text-cyan-300">👑 Leader</div>
                         <div class="text-lg font-bold text-white truncate">${leader}</div>
                     </div>
-                    <div class="bg-blue-900/30 p-4 rounded-lg">
-                        <div class="text-sm text-blue-300">Matches</div>
+                    <div class="bg-gradient-to-br from-blue-900/50 to-blue-800/50 p-4 rounded-lg border border-blue-700">
+                        <div class="text-sm text-cyan-300">📊 Matches</div>
                         <div class="text-lg font-bold text-white">${matchesPlayed}/${totalMatches}</div>
-                    </div>
-                    <div class="bg-blue-900/30 p-4 rounded-lg">
-                        <div class="text-sm text-blue-300">Progress</div>
-                        <div class="text-lg font-bold text-white">${progress}%</div>
                     </div>
                 </div>
                 
                 <div class="mt-6">
-                    <div class="w-full bg-blue-900/50 rounded-full h-3">
-                        <div class="bg-gradient-to-r from-blue-500 to-cyan-500 h-3 rounded-full" style="width: ${progress}%"></div>
+                    <div class="flex justify-between text-sm text-cyan-300 mb-2">
+                        <span>Tournament Progress</span>
+                        <span class="font-bold">${progress}%</span>
+                    </div>
+                    <div class="w-full bg-blue-900/50 rounded-full h-4 overflow-hidden">
+                        <div class="bg-gradient-to-r from-cyan-500 to-blue-500 h-4 rounded-full transition-all duration-500" style="width: ${progress}%"></div>
                     </div>
                 </div>
                 
-                <div class="mt-6 text-center">
+                <div class="mt-8 text-center">
                     <button id="delete-tournament-btn" 
-                            class="px-6 py-3 bg-gradient-to-r from-red-600 to-pink-600 text-white font-bold rounded-xl hover:from-red-700 hover:to-pink-700 transition-all">
+                            class="px-8 py-3 bg-gradient-to-r from-red-600 to-pink-600 text-white font-bold rounded-xl hover:from-red-700 hover:to-pink-700 transition-all transform hover:scale-105 shadow-lg">
                         <i class="ph-bold ph-trash-simple mr-2"></i> Delete Tournament
                     </button>
                 </div>
             `;
             
-            document.getElementById('delete-tournament-btn').addEventListener('click', async () => {
-                if (confirm("Are you sure you want to delete the entire tournament?")) {
-                    try {
-                        await tournamentRef.remove();
-                        showMessage('admin-auth-message', 'Tournament deleted successfully.', false);
-                    } catch (error) {
-                        console.error("Delete error:", error);
-                        showMessage('admin-auth-message', 'Failed to delete tournament.', true);
+            const deleteBtn = document.getElementById('delete-tournament-btn');
+            if (deleteBtn) {
+                deleteBtn.addEventListener('click', async () => {
+                    if (confirm("⚠️ Are you sure you want to delete the entire tournament? This action cannot be undone!")) {
+                        showLoading(true);
+                        try {
+                            await tournamentRef.remove();
+                            showMessage('admin-auth-message', '✅ Tournament deleted successfully.', false);
+                            setTimeout(() => location.reload(), 1500);
+                        } catch (error) {
+                            console.error("Delete error:", error);
+                            showMessage('admin-auth-message', '❌ Failed to delete tournament.', true);
+                        } finally {
+                            showLoading(false);
+                        }
                     }
-                }
-            });
+                });
+            }
         };
 
-        // ========== RESTORED FIXTURES DISPLAY WITH GROUP WISE TABS ==========
         const renderFixtures = (tournament) => {
             const container = document.getElementById('fixtures-content');
             const tabContainer = document.getElementById('group-tabs-container');
             const header = document.getElementById('fixtures-header');
             
-            if (!tournament || !tournament.schedule) {
+            if (!tournament || !tournament.schedule || tournament.schedule.length === 0) {
                 container.innerHTML = `
                     <div class="text-center py-12">
-                        <i class="ph-bold ph-calendar-blank text-5xl text-blue-400 mb-4"></i>
+                        <i class="ph-bold ph-calendar-blank text-6xl text-blue-400 mb-4 animate-pulse"></i>
                         <p class="text-xl text-blue-200">Tournament fixtures will appear here once the schedule is generated.</p>
+                        <p class="text-sm text-blue-300 mt-3">Head to the Admin tab to create a tournament</p>
                     </div>
                 `;
                 tabContainer.classList.add('hidden');
@@ -1347,19 +1535,21 @@ Brentford : @asim
             const players = tournament.players || {};
             
             if (tournament.type === 'league') {
-                // LEAGUE FIXTURES - No group tabs
                 tabContainer.classList.add('hidden');
                 header.innerHTML = `<i class="ph-bold ph-calendar-check text-2xl mr-3 text-ucl-accent"></i> League Fixtures`;
                 
                 let html = '';
-                tournament.schedule.forEach((round, index) => {
+                tournament.schedule.forEach((round) => {
                     html += `
                         <div class="match-card p-6 mb-6 w-full">
                             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
-                                <h3 class="text-xl font-bold text-white">
-                                    Matchday ${round.round} - League Round
+                                <h3 class="text-xl font-bold text-white flex items-center">
+                                    <i class="ph-bold ph-soccer-ball mr-2 text-cyan-400"></i>
+                                    Matchday ${round.round}
                                 </h3>
-                                <span class="text-blue-300 font-semibold bg-blue-900/50 px-4 py-2 rounded-full">${round.date}</span>
+                                <span class="text-cyan-300 font-semibold bg-cyan-900/30 px-4 py-2 rounded-full border border-cyan-500/50">
+                                    <i class="ph-bold ph-calendar mr-1"></i> ${round.date}
+                                </span>
                             </div>
                             <div class="space-y-4">
                     `;
@@ -1368,26 +1558,25 @@ Brentford : @asim
                         const homePlayer = getPlayerName(match.home, players);
                         const awayPlayer = getPlayerName(match.away, players);
                         
-                        const homeScore = match.homeScore !== null && match.homeScore !== undefined ? match.homeScore : 'NA';
-                        const awayScore = match.awayScore !== null && match.awayScore !== undefined ? match.awayScore : 'NA';
+                        const homeScore = match.homeScore !== null && match.homeScore !== undefined ? match.homeScore : '?';
+                        const awayScore = match.awayScore !== null && match.awayScore !== undefined ? match.awayScore : '?';
+                        const isPlayed = match.homeScore !== null && match.homeScore !== undefined;
                         
-                        const scoreDisplay = match.homeScore !== null && match.homeScore !== undefined ? 
-                            `<span class="text-2xl font-bold text-white">${homeScore} - ${awayScore}</span>` :
-                            '<span class="text-2xl font-bold text-yellow-400">NA - NA</span>';
+                        const scoreDisplay = isPlayed ? 
+                            `<span class="text-2xl font-black text-white bg-gradient-to-r from-green-500 to-emerald-500 px-4 py-1 rounded-full">${homeScore} - ${awayScore}</span>` :
+                            '<span class="text-2xl font-bold text-yellow-400">vs</span>';
                         
-                        const matchStatus = match.homeScore !== null && match.homeScore !== undefined ? 
-                            'border-green-500/30 bg-green-500/10' : 
-                            'border-blue-500/30 bg-blue-500/10';
+                        const matchStatus = isPlayed ? 
+                            'border-green-500/50 bg-green-500/10' : 
+                            'border-yellow-500/30 bg-yellow-500/5';
                         
                         html += `
-                            <div class="flex flex-col sm:flex-row items-center justify-between p-4 rounded-xl border-2 ${matchStatus} gap-4">
+                            <div class="flex flex-col sm:flex-row items-center justify-between p-5 rounded-xl border-2 ${matchStatus} hover:border-cyan-400 transition-all gap-4">
                                 <div class="flex items-center flex-1 w-full sm:w-auto">
-                                    <div class="flex-shrink-0 mr-3">
-                                        ${getTeamLogoHtml(match.home, 'w-10 h-10')}
-                                    </div>
-                                    <div class="min-w-0">
-                                        <div class="font-bold text-white team-name">${match.home}</div>
-                                        <div class="text-sm text-blue-300 truncate">${homePlayer}</div>
+                                    ${getTeamLogoHtml(match.home, 'w-12 h-12')}
+                                    <div class="ml-3 min-w-0">
+                                        <div class="font-bold text-white text-lg team-name">${match.home}</div>
+                                        <div class="text-sm text-cyan-300 truncate">${homePlayer}</div>
                                     </div>
                                 </div>
                                 
@@ -1397,12 +1586,10 @@ Brentford : @asim
                                 
                                 <div class="flex items-center flex-1 w-full sm:w-auto justify-end sm:justify-start">
                                     <div class="text-right sm:text-left min-w-0">
-                                        <div class="font-bold text-white team-name">${match.away}</div>
-                                        <div class="text-sm text-blue-300 truncate">${awayPlayer}</div>
+                                        <div class="font-bold text-white text-lg team-name">${match.away}</div>
+                                        <div class="text-sm text-cyan-300 truncate">${awayPlayer}</div>
                                     </div>
-                                    <div class="flex-shrink-0 ml-3">
-                                        ${getTeamLogoHtml(match.away, 'w-10 h-10')}
-                                    </div>
+                                    ${getTeamLogoHtml(match.away, 'w-12 h-12')}
                                 </div>
                             </div>
                         `;
@@ -1414,27 +1601,24 @@ Brentford : @asim
                 container.innerHTML = html;
                 
             } else if (tournament.type === 'group_knockout' && tournament.groups) {
-                // GROUP STAGE + KNOCKOUT FIXTURES - With group tabs
                 tabContainer.classList.remove('hidden');
                 header.innerHTML = `<i class="ph-bold ph-calendar-check text-2xl mr-3 text-ucl-accent"></i> Tournament Fixtures`;
                 
                 const groups = Object.keys(tournament.groups).sort();
                 
-                // Initialize activeGroup if not set
                 if (!activeGroup || !groups.includes(activeGroup)) {
                     activeGroup = groups[0];
                 }
                 
-                // Render group tabs
-                let tabsHtml = '<div class="flex flex-wrap justify-center sm:justify-start gap-2">';
+                let tabsHtml = '<div class="flex flex-wrap justify-center sm:justify-start gap-3">';
                 groups.forEach(groupName => {
                     const isActive = groupName === activeGroup;
                     const tabClass = isActive ? 
-                        'bg-ucl-highlight text-white border-ucl-highlight' : 
-                        'bg-blue-900/50 text-blue-300 border-transparent hover:bg-blue-900';
+                        'bg-gradient-to-r from-cyan-600 to-blue-600 text-white border-cyan-400 shadow-lg scale-105' : 
+                        'bg-blue-900/50 text-blue-300 border-transparent hover:bg-blue-800 hover:scale-105';
                     
                     tabsHtml += `
-                        <div data-group="${groupName}" class="group-tab-button py-2 px-4 rounded-lg text-sm font-semibold border-2 ${tabClass} transition duration-150 cursor-pointer">
+                        <div data-group="${groupName}" class="group-tab-button py-2 px-5 rounded-lg text-sm font-bold border-2 ${tabClass} transition duration-200 cursor-pointer">
                             ${groupName}
                         </div>
                     `;
@@ -1442,7 +1626,6 @@ Brentford : @asim
                 tabsHtml += '</div>';
                 tabContainer.innerHTML = tabsHtml;
                 
-                // Add event listeners to group tabs
                 document.querySelectorAll('.group-tab-button').forEach(btn => {
                     btn.addEventListener('click', (e) => {
                         const newGroup = e.currentTarget.getAttribute('data-group');
@@ -1453,10 +1636,9 @@ Brentford : @asim
                     });
                 });
                 
-                // Render fixtures for selected group
                 let html = '';
                 
-                // GROUP STAGE FIXTURES
+                // Group Stage Fixtures
                 const groupMatches = tournament.schedule.filter(round => 
                     round.matches.some(match => match.group === activeGroup && !match.knockout)
                 );
@@ -1465,7 +1647,7 @@ Brentford : @asim
                     html += `
                         <div class="match-card p-6 mb-6 w-full">
                             <h3 class="text-xl font-bold text-white mb-6 flex items-center">
-                                <i class="ph-bold ph-users-three mr-3 text-ucl-accent"></i> ${activeGroup} Fixtures
+                                <i class="ph-bold ph-users-three mr-3 text-cyan-400"></i> ${activeGroup} - Group Stage
                             </h3>
                             <div class="space-y-6">
                     `;
@@ -1476,51 +1658,42 @@ Brentford : @asim
                         
                         html += `
                             <div class="mb-6">
-                                <h4 class="text-lg font-bold text-blue-300 mb-4">
+                                <h4 class="text-lg font-bold text-cyan-300 mb-4 flex items-center">
+                                    <i class="ph-bold ph-soccer-ball mr-2"></i>
                                     Matchday ${round.round} - ${round.date}
                                 </h4>
-                                <div class="space-y-4">
+                                <div class="space-y-3">
                         `;
                         
                         matchesInGroup.forEach(match => {
                             const homePlayer = getPlayerName(match.home, players);
                             const awayPlayer = getPlayerName(match.away, players);
+                            const homeScore = match.homeScore !== null ? match.homeScore : '?';
+                            const awayScore = match.awayScore !== null ? match.awayScore : '?';
+                            const isPlayed = match.homeScore !== null;
                             
-                            const homeScore = match.homeScore !== null && match.homeScore !== undefined ? match.homeScore : 'NA';
-                            const awayScore = match.awayScore !== null && match.awayScore !== undefined ? match.awayScore : 'NA';
+                            const scoreDisplay = isPlayed ? 
+                                `<span class="text-xl font-black text-white bg-gradient-to-r from-green-500 to-emerald-500 px-3 py-1 rounded-full">${homeScore} - ${awayScore}</span>` :
+                                '<span class="text-xl font-bold text-yellow-400">vs</span>';
                             
-                            const scoreDisplay = match.homeScore !== null && match.homeScore !== undefined ? 
-                                `<span class="text-2xl font-bold text-white">${homeScore} - ${awayScore}</span>` :
-                                '<span class="text-2xl font-bold text-yellow-400">NA - NA</span>';
-                            
-                            const matchStatus = match.homeScore !== null && match.homeScore !== undefined ? 
-                                'border-green-500/30 bg-green-500/10' : 
-                                'border-blue-500/30 bg-blue-500/10';
+                            const matchStatus = isPlayed ? 'border-green-500/50 bg-green-500/10' : 'border-yellow-500/30 bg-yellow-500/5';
                             
                             html += `
-                                <div class="flex flex-col sm:flex-row items-center justify-between p-4 rounded-xl border-2 ${matchStatus} gap-4">
-                                    <div class="flex items-center flex-1 w-full sm:w-auto">
-                                        <div class="flex-shrink-0 mr-3">
-                                            ${getTeamLogoHtml(match.home, 'w-10 h-10')}
-                                        </div>
-                                        <div class="min-w-0">
-                                            <div class="font-bold text-white team-name">${match.home}</div>
-                                            <div class="text-sm text-blue-300 truncate">${homePlayer}</div>
+                                <div class="flex flex-col sm:flex-row items-center justify-between p-4 rounded-xl border-2 ${matchStatus} hover:border-cyan-400 transition-all gap-3">
+                                    <div class="flex items-center flex-1">
+                                        ${getTeamLogoHtml(match.home, 'w-10 h-10')}
+                                        <div class="ml-2">
+                                            <div class="font-bold text-white">${match.home}</div>
+                                            <div class="text-xs text-cyan-300">${homePlayer}</div>
                                         </div>
                                     </div>
-                                    
-                                    <div class="mx-0 sm:mx-6 text-center my-2 sm:my-0">
-                                        ${scoreDisplay}
-                                    </div>
-                                    
-                                    <div class="flex items-center flex-1 w-full sm:w-auto justify-end sm:justify-start">
-                                        <div class="text-right sm:text-left min-w-0">
-                                            <div class="font-bold text-white team-name">${match.away}</div>
-                                            <div class="text-sm text-blue-300 truncate">${awayPlayer}</div>
+                                    <div class="mx-4">${scoreDisplay}</div>
+                                    <div class="flex items-center flex-1 justify-end">
+                                        <div class="text-right mr-2">
+                                            <div class="font-bold text-white">${match.away}</div>
+                                            <div class="text-xs text-cyan-300">${awayPlayer}</div>
                                         </div>
-                                        <div class="flex-shrink-0 ml-3">
-                                            ${getTeamLogoHtml(match.away, 'w-10 h-10')}
-                                        </div>
+                                        ${getTeamLogoHtml(match.away, 'w-10 h-10')}
                                     </div>
                                 </div>
                             `;
@@ -1530,20 +1703,18 @@ Brentford : @asim
                     });
                     
                     html += `</div></div>`;
-                } else {
-                    html += `<div class="text-center py-8 text-blue-300">No fixtures available for ${activeGroup}</div>`;
                 }
                 
-                // KNOCKOUT STAGE FIXTURES
+                // Knockout Stage Fixtures
                 const knockoutRounds = tournament.schedule.filter(round => 
                     round.matches.some(match => match.knockout)
                 );
                 
                 if (knockoutRounds.length > 0) {
                     html += `
-                        <div class="match-card p-6 mb-6 w-full border-2 border-green-500/30">
+                        <div class="match-card p-6 mb-6 w-full border-2 border-purple-500/30 bg-gradient-to-br from-purple-900/20 to-pink-900/20">
                             <h3 class="text-xl font-bold text-white mb-6 flex items-center">
-                                <i class="ph-bold ph-trophy mr-3 text-green-400"></i> Knockout Stage
+                                <i class="ph-bold ph-trophy mr-3 text-yellow-400"></i> Knockout Stage
                             </h3>
                             <div class="space-y-6">
                     `;
@@ -1553,55 +1724,46 @@ Brentford : @asim
                         if (knockoutMatches.length === 0) return;
                         
                         const roundName = knockoutMatches[0].group;
+                        const isFinal = roundName === 'Final';
                         
                         html += `
                             <div class="mb-6">
-                                <h4 class="text-lg font-bold text-green-400 mb-4 flex items-center">
-                                    <i class="ph-bold ph-crown mr-2"></i> ${roundName} - ${round.date}
+                                <h4 class="text-lg font-bold ${isFinal ? 'text-yellow-400' : 'text-purple-300'} mb-4 flex items-center">
+                                    <i class="ph-bold ${isFinal ? 'ph-crown' : 'ph-trophy'} mr-2"></i>
+                                    ${roundName} - ${round.date}
                                 </h4>
-                                <div class="space-y-4">
+                                <div class="space-y-3">
                         `;
                         
                         knockoutMatches.forEach(match => {
                             const homePlayer = getPlayerName(match.home, players);
                             const awayPlayer = getPlayerName(match.away, players);
+                            const homeScore = match.homeScore !== null ? match.homeScore : '?';
+                            const awayScore = match.awayScore !== null ? match.awayScore : '?';
+                            const isPlayed = match.homeScore !== null;
                             
-                            const homeScore = match.homeScore !== null && match.homeScore !== undefined ? match.homeScore : 'NA';
-                            const awayScore = match.awayScore !== null && match.awayScore !== undefined ? match.awayScore : 'NA';
+                            const scoreDisplay = isPlayed ? 
+                                `<span class="text-2xl font-black text-white bg-gradient-to-r from-green-500 to-emerald-500 px-4 py-1 rounded-full">${homeScore} - ${awayScore}</span>` :
+                                '<span class="text-2xl font-bold text-yellow-400">vs</span>';
                             
-                            const scoreDisplay = match.homeScore !== null && match.homeScore !== undefined ? 
-                                `<span class="text-2xl font-bold text-white">${homeScore} - ${awayScore}</span>` :
-                                '<span class="text-2xl font-bold text-yellow-400">NA - NA</span>';
-                            
-                            const matchStatus = match.homeScore !== null && match.homeScore !== undefined ? 
-                                'border-green-500/30 bg-green-500/20' : 
-                                'border-green-500/30 bg-green-500/10';
+                            const matchStatus = isPlayed ? 'border-green-500/50 bg-green-500/10' : 'border-yellow-500/30 bg-yellow-500/5';
                             
                             html += `
-                                <div class="flex flex-col sm:flex-row items-center justify-between p-4 rounded-xl border-2 ${matchStatus} gap-4">
-                                    <div class="flex items-center flex-1 w-full sm:w-auto">
-                                        <div class="flex-shrink-0 mr-3">
-                                            ${getTeamLogoHtml(match.home, 'w-10 h-10')}
-                                        </div>
-                                        <div class="min-w-0">
-                                            <div class="font-bold text-white team-name">${match.home}</div>
-                                            <div class="text-sm text-green-300 truncate">${homePlayer}</div>
+                                <div class="flex flex-col sm:flex-row items-center justify-between p-5 rounded-xl border-2 ${matchStatus} hover:border-cyan-400 transition-all gap-4">
+                                    <div class="flex items-center flex-1">
+                                        ${getTeamLogoHtml(match.home, 'w-12 h-12')}
+                                        <div class="ml-3">
+                                            <div class="font-bold text-white text-lg">${match.home}</div>
+                                            <div class="text-sm text-cyan-300">${homePlayer}</div>
                                         </div>
                                     </div>
-                                    
-                                    <div class="mx-0 sm:mx-6 text-center my-2 sm:my-0">
-                                        ${scoreDisplay}
-                                        <div class="text-xs text-green-400 mt-1">${roundName}</div>
-                                    </div>
-                                    
-                                    <div class="flex items-center flex-1 w-full sm:w-auto justify-end sm:justify-start">
-                                        <div class="text-right sm:text-left min-w-0">
-                                            <div class="font-bold text-white team-name">${match.away}</div>
-                                            <div class="text-sm text-green-300 truncate">${awayPlayer}</div>
+                                    <div class="mx-6">${scoreDisplay}</div>
+                                    <div class="flex items-center flex-1 justify-end">
+                                        <div class="text-right mr-3">
+                                            <div class="font-bold text-white text-lg">${match.away}</div>
+                                            <div class="text-sm text-cyan-300">${awayPlayer}</div>
                                         </div>
-                                        <div class="flex-shrink-0 ml-3">
-                                            ${getTeamLogoHtml(match.away, 'w-10 h-10')}
-                                        </div>
+                                        ${getTeamLogoHtml(match.away, 'w-12 h-12')}
                                     </div>
                                 </div>
                             `;
@@ -1613,26 +1775,24 @@ Brentford : @asim
                     html += `</div></div>`;
                 }
                 
-                container.innerHTML = html;
+                container.innerHTML = html || `<div class="text-center py-8 text-cyan-300">No fixtures available for ${activeGroup}</div>`;
             }
         };
 
-        // ========== UPDATED POINTS TABLE FUNCTION (GROUP-WISE FOR GROUP STAGE) ==========
         const renderPointsTable = (standingsResult, players, tournamentType, groups = {}) => {
             const container = document.getElementById('points-table-content');
             const header = document.getElementById('points-header');
             
-            if (standingsResult.overall.length === 0) {
+            if (!standingsResult.overall || standingsResult.overall.length === 0) {
                 container.innerHTML = `
                     <div class="text-center py-12">
-                        <i class="ph-bold ph-table text-5xl text-blue-400 mb-4"></i>
+                        <i class="ph-bold ph-table text-6xl text-blue-400 mb-4 animate-pulse"></i>
                         <p class="text-xl text-blue-200">Upload results in the Admin tab to populate the points table.</p>
                     </div>
                 `;
                 return;
             }
 
-            // For group stage tournaments, show group-wise tables
             if (tournamentType === 'group_knockout' && groups && Object.keys(groups).length > 0) {
                 header.innerHTML = `<i class="ph-bold ph-list-numbers text-2xl mr-3 text-ucl-accent"></i> Group Stage Standings`;
                 
@@ -1643,20 +1803,20 @@ Brentford : @asim
                     const groupTeams = groups[groupName];
                     const groupStandings = standingsResult.byGroup[groupName] || [];
                     
-                    // If no standings for this group, create empty standings
-                    if (groupStandings.length === 0) {
-                        groupTeams.forEach(team => {
-                            groupStandings.push({
-                                team: team,
-                                group: groupName,
-                                P: 0, W: 0, D: 0, L: 0,
-                                GF: 0, GA: 0, GD: 0, Pts: 0
-                            });
-                        });
-                    }
+                    // Ensure each team in the group has standings (even if no matches played)
+                    const completeStandings = groupTeams.map(team => {
+                        const existing = groupStandings.find(s => s.team === team);
+                        if (existing) return existing;
+                        return {
+                            team: team,
+                            group: groupName,
+                            P: 0, W: 0, D: 0, L: 0,
+                            GF: 0, GA: 0, GD: 0, Pts: 0
+                        };
+                    });
                     
-                    // Sort the group standings
-                    groupStandings.sort((a, b) => {
+                    // Sort properly
+                    completeStandings.sort((a, b) => {
                         if (b.Pts !== a.Pts) return b.Pts - a.Pts;
                         if (b.GD !== a.GD) return b.GD - a.GD;
                         if (b.GF !== a.GF) return b.GF - a.GF;
@@ -1666,16 +1826,16 @@ Brentford : @asim
                     html += `
                         <div class="mb-10">
                             <h3 class="text-xl font-bold text-white section-header-bg p-4 rounded-xl mb-6 flex items-center">
-                                <i class="ph-bold ph-users-three mr-3 text-ucl-accent"></i> ${groupName} Standings
-                                <span class="ml-auto text-sm font-normal text-blue-200">
-                                    ${groupTeams.length} teams
+                                <i class="ph-bold ph-users-three mr-3 text-cyan-400"></i> ${groupName}
+                                <span class="ml-auto text-sm font-normal text-cyan-300">
+                                    ${groupTeams.length} teams | Top 2 qualify
                                 </span>
                             </h3>
                             <div class="overflow-x-auto">
-                                <table class="w-full border-collapse min-w-[800px] mb-6">
+                                <table class="group-standings-table min-w-[800px]">
                                     <thead>
                                         <tr class="bg-gradient-to-r from-blue-700 to-blue-800">
-                                            <th class="p-3 text-left text-white font-bold">#</th>
+                                            <th class="p-3 text-left text-white font-bold">Pos</th>
                                             <th class="p-3 text-left text-white font-bold">Team</th>
                                             <th class="p-3 text-center text-white font-bold">P</th>
                                             <th class="p-3 text-center text-white font-bold hidden sm:table-cell">W</th>
@@ -1690,27 +1850,27 @@ Brentford : @asim
                                     <tbody>
                     `;
                     
-                    groupStandings.forEach((team, index) => {
-                        const isQualifying = index < 2; // Top 2 qualify
-                        const rowClass = isQualifying ? 'bg-green-500/20' : 'hover:bg-blue-900/30';
-                        const playerName = players[team.team] || '';
+                    completeStandings.forEach((team, index) => {
+                        const isQualifying = index < 2;
+                        const rowClass = isQualifying ? 'bg-gradient-to-r from-green-500/20 to-emerald-500/20' : 'hover:bg-blue-900/30';
+                        const playerName = players && players[team.team] ? players[team.team] : '';
                         
                         html += `
-                            <tr class="border-b border-blue-800/50 ${rowClass}">
+                            <tr class="border-b border-blue-800/50 ${rowClass} transition-all">
                                 <td class="p-3">
-                                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full ${isQualifying ? 'bg-green-500 text-white' : 'bg-blue-900 text-blue-300'} font-bold">
+                                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full ${isQualifying ? 'bg-green-500 text-white' : 'bg-blue-900 text-cyan-300'} font-bold">
                                         ${index + 1}
                                     </span>
-                                </td>
+                                 </td>
                                 <td class="p-3">
                                     <div class="flex items-center">
                                         ${getTeamLogoHtml(team.team, 'w-8 h-8')}
                                         <div class="ml-3 min-w-0">
                                             <div class="font-bold text-white truncate">${team.team}</div>
-                                            <div class="text-xs text-blue-300 truncate">${playerName}</div>
+                                            <div class="text-xs text-cyan-300 truncate">${playerName}</div>
                                         </div>
                                     </div>
-                                </td>
+                                 </td>
                                 <td class="p-3 text-center font-bold">${team.P}</td>
                                 <td class="p-3 text-center text-green-400 font-bold hidden sm:table-cell">${team.W}</td>
                                 <td class="p-3 text-center text-yellow-400 font-bold hidden sm:table-cell">${team.D}</td>
@@ -1719,38 +1879,36 @@ Brentford : @asim
                                 <td class="p-3 text-center font-bold">${team.GA}</td>
                                 <td class="p-3 text-center font-bold ${team.GD > 0 ? 'text-green-400' : team.GD < 0 ? 'text-red-400' : 'text-yellow-400'}">
                                     ${team.GD > 0 ? '+' : ''}${team.GD}
-                                </td>
-                                <td class="p-3 text-center font-bold text-2xl text-ucl-accent">${team.Pts}</td>
-                            </tr>
+                                 </td>
+                                <td class="p-3 text-center font-black text-2xl text-cyan-400">${team.Pts}</td>
+                             </tr>
                         `;
                     });
                     
-                    html += `</tbody></table></div>`;
-                    
-                    // Add qualification info
                     html += `
-                        <div class="mt-4 p-3 bg-blue-900/30 rounded-lg border border-blue-700/50">
-                            <div class="flex items-center text-sm text-blue-300">
-                                <i class="ph-bold ph-info mr-2"></i>
-                                <span>Top 2 teams <span class="text-green-400 font-semibold">(highlighted in green)</span> qualify for knockout stage</span>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="mt-4 p-4 bg-gradient-to-r from-green-900/20 to-emerald-900/20 rounded-lg border border-green-500/30">
+                                <div class="flex items-center text-sm text-cyan-300">
+                                    <i class="ph-bold ph-info mr-2"></i>
+                                    <span>✅ <span class="text-green-400 font-bold">Green highlighted</span> teams qualify for knockout stage</span>
+                                </div>
                             </div>
                         </div>
                     `;
-                    
-                    html += `</div>`;
                 });
                 
                 container.innerHTML = html;
                 
             } else {
-                // LEAGUE TOURNAMENT - Single table
                 header.innerHTML = `<i class="ph-bold ph-list-numbers text-2xl mr-3 text-ucl-accent"></i> League Standings`;
                 
                 const standings = standingsResult.overall;
                 
                 let html = `
                     <div class="overflow-x-auto">
-                        <table class="w-full border-collapse min-w-[800px]">
+                        <table class="group-standings-table min-w-[800px]">
                             <thead>
                                 <tr class="bg-gradient-to-r from-blue-700 to-blue-800">
                                     <th class="p-3 text-left text-white font-bold">#</th>
@@ -1763,32 +1921,32 @@ Brentford : @asim
                                     <th class="p-3 text-center text-white font-bold">GA</th>
                                     <th class="p-3 text-center text-white font-bold">GD</th>
                                     <th class="p-3 text-center text-white font-bold">Pts</th>
-                                </tr>
+                                 </tr>
                             </thead>
                             <tbody>
                 `;
                 
                 standings.forEach((team, index) => {
                     const isTop4 = index < 4;
-                    const rowClass = isTop4 ? 'bg-green-500/20' : 'hover:bg-blue-900/30';
-                    const playerName = players[team.team] || '';
+                    const rowClass = isTop4 ? 'bg-gradient-to-r from-green-500/20 to-emerald-500/20' : 'hover:bg-blue-900/30';
+                    const playerName = players && players[team.team] ? players[team.team] : '';
                     
                     html += `
-                        <tr class="border-b border-blue-800/50 ${rowClass}">
+                        <tr class="border-b border-blue-800/50 ${rowClass} transition-all">
                             <td class="p-3">
-                                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full ${isTop4 ? 'bg-green-500 text-white' : 'bg-blue-900 text-blue-300'} font-bold">
+                                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full ${isTop4 ? 'bg-green-500 text-white' : 'bg-blue-900 text-cyan-300'} font-bold">
                                     ${index + 1}
                                 </span>
-                            </td>
+                             </td>
                             <td class="p-3">
                                 <div class="flex items-center">
                                     ${getTeamLogoHtml(team.team, 'w-8 h-8')}
                                     <div class="ml-3 min-w-0">
                                         <div class="font-bold text-white truncate">${team.team}</div>
-                                        <div class="text-xs text-blue-300 truncate">${playerName}</div>
+                                        <div class="text-xs text-cyan-300 truncate">${playerName}</div>
                                     </div>
                                 </div>
-                            </td>
+                             </td>
                             <td class="p-3 text-center font-bold">${team.P}</td>
                             <td class="p-3 text-center text-green-400 font-bold hidden sm:table-cell">${team.W}</td>
                             <td class="p-3 text-center text-yellow-400 font-bold hidden sm:table-cell">${team.D}</td>
@@ -1797,20 +1955,20 @@ Brentford : @asim
                             <td class="p-3 text-center font-bold">${team.GA}</td>
                             <td class="p-3 text-center font-bold ${team.GD > 0 ? 'text-green-400' : team.GD < 0 ? 'text-red-400' : 'text-yellow-400'}">
                                 ${team.GD > 0 ? '+' : ''}${team.GD}
-                            </td>
-                            <td class="p-3 text-center font-bold text-2xl text-ucl-accent">${team.Pts}</td>
-                        </tr>
+                             </td>
+                            <td class="p-3 text-center font-black text-2xl text-cyan-400">${team.Pts}</td>
+                         </tr>
                     `;
                 });
                 
-                html += `</tbody></table></div>`;
-                
-                // Add league info
                 html += `
-                    <div class="mt-6 p-4 bg-blue-900/30 rounded-lg border border-blue-700/50">
-                        <div class="flex items-center text-sm text-blue-300">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-6 p-4 bg-gradient-to-r from-green-900/20 to-emerald-900/20 rounded-lg border border-green-500/30">
+                        <div class="flex items-center text-sm text-cyan-300">
                             <i class="ph-bold ph-info mr-2"></i>
-                            <span>Top 4 teams <span class="text-green-400 font-semibold">(highlighted in green)</span> are in Champions League positions</span>
+                            <span>⭐ <span class="text-green-400 font-bold">Green highlighted</span> teams are in Champions League qualification positions</span>
                         </div>
                     </div>
                 `;
@@ -1820,156 +1978,108 @@ Brentford : @asim
         };
 
         const renderStats = (standingsResult, players) => {
-            // Golden Boot (Top Scorers)
+            // Golden Boot (based on goals scored - GF)
             const topScorers = [...standingsResult.overall]
                 .sort((a, b) => b.GF - a.GF)
                 .slice(0, 5);
             
             let scorersHtml = '';
             topScorers.forEach((team, index) => {
-                const playerName = players[team.team] || '';
+                const playerName = players && players[team.team] ? players[team.team] : '';
+                const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : '';
                 scorersHtml += `
-                    <li class="flex items-center justify-between p-3 rounded-lg bg-blue-800/20">
+                    <li class="flex items-center justify-between p-3 rounded-lg bg-blue-800/20 hover:bg-blue-800/40 transition-all">
                         <div class="flex items-center min-w-0">
                             <span class="w-8 h-8 flex items-center justify-center rounded-full bg-yellow-500/20 text-yellow-400 font-bold mr-3 flex-shrink-0">
                                 ${index + 1}
                             </span>
                             <div class="min-w-0">
-                                <div class="font-semibold text-white truncate">${team.team}</div>
-                                <div class="text-xs text-blue-300 truncate">${playerName}</div>
+                                <div class="font-semibold text-white truncate">${team.team} ${medal}</div>
+                                <div class="text-xs text-cyan-300 truncate">${playerName}</div>
                             </div>
                         </div>
-                        <span class="font-bold text-yellow-400 ml-2 flex-shrink-0">${team.GF} goals</span>
+                        <span class="font-bold text-yellow-400 ml-2 flex-shrink-0 text-lg">${team.GF} ⚽</span>
                     </li>
                 `;
             });
-            document.getElementById('scorers-list').innerHTML = scorersHtml || '<li class="text-blue-300 text-center p-3">No data</li>';
+            document.getElementById('scorers-list').innerHTML = scorersHtml || '<li class="text-cyan-300 text-center p-3">No data available</li>';
 
-            // Best Defense
+            // Best Defense (fewest goals conceded)
             const bestDefense = [...standingsResult.overall]
                 .sort((a, b) => a.GA - b.GA)
                 .slice(0, 5);
             
             let defenseHtml = '';
             bestDefense.forEach((team, index) => {
-                const playerName = players[team.team] || '';
+                const playerName = players && players[team.team] ? players[team.team] : '';
                 defenseHtml += `
-                    <li class="flex items-center justify-between p-3 rounded-lg bg-blue-800/20">
+                    <li class="flex items-center justify-between p-3 rounded-lg bg-blue-800/20 hover:bg-blue-800/40 transition-all">
                         <div class="flex items-center min-w-0">
                             <span class="w-8 h-8 flex items-center justify-center rounded-full bg-blue-500/20 text-blue-400 font-bold mr-3 flex-shrink-0">
                                 ${index + 1}
                             </span>
                             <div class="min-w-0">
                                 <div class="font-semibold text-white truncate">${team.team}</div>
-                                <div class="text-xs text-blue-300 truncate">${playerName}</div>
+                                <div class="text-xs text-cyan-300 truncate">${playerName}</div>
                             </div>
                         </div>
-                        <span class="font-bold text-blue-400 ml-2 flex-shrink-0">${team.GA} conceded</span>
+                        <span class="font-bold text-blue-400 ml-2 flex-shrink-0 text-lg">${team.GA} 🛡️</span>
                     </li>
                 `;
             });
-            document.getElementById('defense-list').innerHTML = defenseHtml || '<li class="text-blue-300 text-center p-3">No data</li>';
+            document.getElementById('defense-list').innerHTML = defenseHtml || '<li class="text-cyan-300 text-center p-3">No data available</li>';
 
-            // Top Passers
-            const stats = standingsResult.stats;
-            const topPassers = Object.entries(stats.passes || {})
-                .sort(([,a], [,b]) => b - a)
+            // Fair Play (least goals conceded)
+            const fairPlay = [...standingsResult.overall]
+                .sort((a, b) => {
+                    if (a.GA !== b.GA) return a.GA - b.GA;
+                    return b.W - a.W;
+                })
                 .slice(0, 5);
             
-            let passersHtml = '';
-            topPassers.forEach(([teamName, passes], index) => {
-                const playerName = players[teamName] || '';
-                passersHtml += `
-                    <li class="flex items-center justify-between p-3 rounded-lg bg-blue-800/20">
+            let fairplayHtml = '';
+            fairPlay.forEach((team, index) => {
+                const playerName = players && players[team.team] ? players[team.team] : '';
+                fairplayHtml += `
+                    <li class="flex items-center justify-between p-3 rounded-lg bg-blue-800/20 hover:bg-blue-800/40 transition-all">
                         <div class="flex items-center min-w-0">
-                            <span class="w-8 h-8 flex items-center justify-center rounded-full bg-green-500/20 text-green-400 font-bold mr-3 flex-shrink-0">
+                            <span class="w-8 h-8 flex items-center justify-center rounded-full bg-purple-500/20 text-purple-400 font-bold mr-3 flex-shrink-0">
                                 ${index + 1}
                             </span>
                             <div class="min-w-0">
-                                <div class="font-semibold text-white truncate">${teamName}</div>
-                                <div class="text-xs text-blue-300 truncate">${playerName}</div>
+                                <div class="font-semibold text-white truncate">${team.team}</div>
+                                <div class="text-xs text-cyan-300 truncate">${playerName}</div>
                             </div>
                         </div>
-                        <span class="font-bold text-green-400 ml-2 flex-shrink-0">${passes}</span>
+                        <span class="font-bold text-purple-400 ml-2 flex-shrink-0 text-lg">${team.GA} GA</span>
                     </li>
                 `;
             });
-            document.getElementById('passers-list').innerHTML = passersHtml || '<li class="text-blue-300 text-center p-3">No data</li>';
+            document.getElementById('fairplay-list').innerHTML = fairplayHtml || '<li class="text-cyan-300 text-center p-3">No data available</li>';
 
-            // Top Tacklers
-            const topTacklers = Object.entries(stats.tackles || {})
-                .sort(([,a], [,b]) => b - a)
-                .slice(0, 5);
-            
-            let tacklersHtml = '';
-            topTacklers.forEach(([teamName, tackles], index) => {
-                const playerName = players[teamName] || '';
-                tacklersHtml += `
-                    <li class="flex items-center justify-between p-3 rounded-lg bg-blue-800/20">
-                        <div class="flex items-center min-w-0">
-                            <span class="w-8 h-8 flex items-center justify-center rounded-full bg-red-500/20 text-red-400 font-bold mr-3 flex-shrink-0">
-                                ${index + 1}
-                            </span>
-                            <div class="min-w-0">
-                                <div class="font-semibold text-white truncate">${teamName}</div>
-                                <div class="text-xs text-blue-300 truncate">${playerName}</div>
-                            </div>
-                        </div>
-                        <span class="font-bold text-red-400 ml-2 flex-shrink-0">${tackles}</span>
-                    </li>
-                `;
-            });
-            document.getElementById('tacklers-list').innerHTML = tacklersHtml || '<li class="text-blue-300 text-center p-3">No data</li>';
-
-            // Top Savers
-            const topSavers = Object.entries(stats.saves || {})
-                .sort(([,a], [,b]) => b - a)
-                .slice(0, 5);
-            
-            let saversHtml = '';
-            topSavers.forEach(([teamName, saves], index) => {
-                const playerName = players[teamName] || '';
-                saversHtml += `
-                    <li class="flex items-center justify-between p-3 rounded-lg bg-blue-800/20">
-                        <div class="flex items-center min-w-0">
-                            <span class="w-8 h-8 flex items-center justify-center rounded-full bg-cyan-500/20 text-cyan-400 font-bold mr-3 flex-shrink-0">
-                                ${index + 1}
-                            </span>
-                            <div class="min-w-0">
-                                <div class="font-semibold text-white truncate">${teamName}</div>
-                                <div class="text-xs text-blue-300 truncate">${playerName}</div>
-                            </div>
-                        </div>
-                        <span class="font-bold text-cyan-400 ml-2 flex-shrink-0">${saves}</span>
-                    </li>
-                `;
-            });
-            document.getElementById('savers-list').innerHTML = saversHtml || '<li class="text-blue-300 text-center p-3">No data</li>';
+            // Other stats placeholders
+            document.getElementById('passers-list').innerHTML = '<li class="text-cyan-300 text-center p-3">Coming soon</li>';
+            document.getElementById('tacklers-list').innerHTML = '<li class="text-cyan-300 text-center p-3">Coming soon</li>';
+            document.getElementById('savers-list').innerHTML = '<li class="text-cyan-300 text-center p-3">Coming soon</li>';
 
             // Miscellaneous stats
             const totalMatches = standingsResult.overall.reduce((sum, t) => sum + t.P, 0) / 2;
             const totalGoals = standingsResult.overall.reduce((sum, t) => sum + t.GF, 0);
-            const totalPasses = Object.values(stats.passes || {}).reduce((sum, p) => sum + p, 0);
-            const totalTackles = Object.values(stats.tackles || {}).reduce((sum, t) => sum + t, 0);
-            const totalSaves = Object.values(stats.saves || {}).reduce((sum, s) => sum + s, 0);
+            const avgGoalsPerMatch = totalMatches > 0 ? (totalGoals / totalMatches).toFixed(1) : 0;
             
             document.getElementById('stats-misc').innerHTML = `
-                <div class="flex flex-wrap justify-center gap-4 text-sm">
-                    <span class="flex items-center bg-blue-900/30 px-3 py-2 rounded-lg">
-                        <i class="ph-bold ph-soccer-ball mr-2 text-green-400"></i>
-                        ${totalGoals} total goals
+                <div class="flex flex-wrap justify-center gap-3 text-sm">
+                    <span class="flex items-center bg-gradient-to-r from-blue-900/50 to-blue-800/50 px-4 py-2 rounded-lg border border-blue-700">
+                        <i class="ph-bold ph-soccer-ball mr-2 text-green-400 text-lg"></i>
+                        <span class="font-bold text-white">${totalGoals}</span> <span class="text-blue-300 ml-1">goals</span>
                     </span>
-                    <span class="flex items-center bg-blue-900/30 px-3 py-2 rounded-lg">
-                        <i class="ph-bold ph-arrows-left-right mr-2 text-green-400"></i>
-                        ${totalPasses} passes
+                    <span class="flex items-center bg-gradient-to-r from-blue-900/50 to-blue-800/50 px-4 py-2 rounded-lg border border-blue-700">
+                        <i class="ph-bold ph-chart-line mr-2 text-cyan-400 text-lg"></i>
+                        <span class="font-bold text-white">${avgGoalsPerMatch}</span> <span class="text-blue-300 ml-1">avg goals/match</span>
                     </span>
-                    <span class="flex items-center bg-blue-900/30 px-3 py-2 rounded-lg">
-                        <i class="ph-bold ph-sword mr-2 text-red-400"></i>
-                        ${totalTackles} tackles
-                    </span>
-                    <span class="flex items-center bg-blue-900/30 px-3 py-2 rounded-lg">
-                        <i class="ph-bold ph-hand mr-2 text-cyan-400"></i>
-                        ${totalSaves} saves
+                    <span class="flex items-center bg-gradient-to-r from-blue-900/50 to-blue-800/50 px-4 py-2 rounded-lg border border-blue-700">
+                        <i class="ph-bold ph-calendar mr-2 text-cyan-400 text-lg"></i>
+                        <span class="font-bold text-white">${totalMatches}</span> <span class="text-blue-300 ml-1">matches played</span>
                     </span>
                 </div>
             `;
@@ -1979,20 +2089,24 @@ Brentford : @asim
         const switchTab = (tabName) => {
             currentTab = tabName;
             
-            // Update tab buttons
             document.querySelectorAll('.tab-button').forEach(btn => {
                 const isSelected = btn.getAttribute('data-tab') === tabName;
-                btn.classList.toggle('bg-blue-900', isSelected);
-                btn.classList.toggle('border-ucl-accent', isSelected);
-                btn.classList.toggle('border-transparent', !isSelected);
+                btn.classList.toggle('bg-gradient-to-r', isSelected);
+                btn.classList.toggle('from-cyan-600', isSelected);
+                btn.classList.toggle('to-blue-600', isSelected);
+                btn.classList.toggle('text-white', isSelected);
+                btn.classList.toggle('shadow-lg', isSelected);
+                btn.classList.toggle('scale-105', isSelected);
+                if (!isSelected) {
+                    btn.classList.add('bg-blue-900/50');
+                    btn.classList.remove('bg-gradient-to-r', 'from-cyan-600', 'to-blue-600', 'shadow-lg', 'scale-105');
+                }
             });
             
-            // Show/hide tab content
             document.querySelectorAll('.tab-pane').forEach(pane => {
                 pane.classList.toggle('hidden', pane.id !== tabName);
             });
             
-            // Handle specific tab logic
             if (tabName === 'admin' && isAdmin && tournamentData) {
                 renderAdminManagementPanel(tournamentData);
                 renderAdminResultsContent(tournamentData);
@@ -2003,16 +2117,16 @@ Brentford : @asim
                 renderStats(standings, tournamentData.players);
             }
             
-            // Update news strip visibility - Show cached news immediately
             const cachedNews = localStorage.getItem('tournament_news');
             if (cachedNews && ['fixtures', 'points', 'stats'].includes(currentTab)) {
                 const newsText = document.getElementById('news-text');
                 const container = document.getElementById('news-strip-container');
-                newsText.innerHTML = cachedNews;
-                container.classList.remove('hidden');
+                if (newsText && container) {
+                    newsText.innerHTML = `<i class="ph-bold ph-newspaper mr-2"></i> ${cachedNews}`;
+                    container.classList.remove('hidden');
+                }
             }
             
-            // Also load from Firebase for updates
             newsRef.once('value', snapshot => {
                 const liveNews = snapshot.val();
                 if (liveNews && liveNews.trim() !== "") {
@@ -2021,82 +2135,114 @@ Brentford : @asim
             });
         };
 
+        // Welcome screen handler
+        window.enterApp = function() {
+            const welcomeScreen = document.getElementById('welcome-screen');
+            welcomeScreen.style.opacity = '0';
+            setTimeout(() => {
+                welcomeScreen.style.display = 'none';
+                document.getElementById('main-app').classList.remove('hidden');
+                document.getElementById('main-app').classList.add('fade-in');
+                initializeApp();
+            }, 800);
+        };
+
+        // Close news button
+        document.getElementById('close-news')?.addEventListener('click', () => {
+            document.getElementById('news-strip-container').classList.add('hidden');
+        });
+
         // ========== INITIALIZATION ==========
         const initializeApp = () => {
-            // Set default date
             const today = new Date().toISOString().split('T')[0];
-            document.getElementById('start-date').value = today;
+            const startDateInput = document.getElementById('start-date');
+            if (startDateInput) startDateInput.value = today;
             
-            // Event Listeners
             document.querySelectorAll('.tab-button').forEach(btn => {
                 btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
             });
             
-            document.getElementById('admin-auth-form').addEventListener('submit', handleAdminAuth);
-            document.getElementById('start-tournament-form').addEventListener('submit', handleStartTournament);
+            const adminAuthForm = document.getElementById('admin-auth-form');
+            if (adminAuthForm) adminAuthForm.addEventListener('submit', handleAdminAuth);
             
-            // News functionality
-            document.getElementById('publish-news-btn').addEventListener('click', () => {
-                const newsText = document.getElementById('admin-news-input').value.trim();
-                if (newsText) {
-                    newsRef.set(newsText);
-                    showMessage('start-message', 'News published successfully!', false);
-                    document.getElementById('admin-news-input').value = '';
-                } else {
-                    showMessage('start-message', 'Please enter some news text.', true);
-                }
-            });
+            const startTournamentForm = document.getElementById('start-tournament-form');
+            if (startTournamentForm) startTournamentForm.addEventListener('submit', handleStartTournament);
             
-            document.getElementById('clear-news-btn').addEventListener('click', () => {
-                newsRef.remove();
-                localStorage.removeItem('tournament_news');
-                showMessage('start-message', 'News cleared successfully!', false);
-            });
+            const publishNewsBtn = document.getElementById('publish-news-btn');
+            if (publishNewsBtn) {
+                publishNewsBtn.addEventListener('click', () => {
+                    const newsText = document.getElementById('admin-news-input').value.trim();
+                    if (newsText) {
+                        newsRef.set(newsText);
+                        showMessage('start-message', '✅ News published successfully!', false);
+                        document.getElementById('admin-news-input').value = '';
+                    } else {
+                        showMessage('start-message', '❌ Please enter some news text.', true);
+                    }
+                });
+            }
             
-            // Tournament type toggle
-            document.getElementById('tournament-type').addEventListener('change', (e) => {
-                const isLeague = e.target.value === 'league';
-                document.getElementById('league-rounds-container').classList.toggle('hidden', !isLeague);
-                document.getElementById('group-stage-options').classList.toggle('hidden', isLeague);
-            });
+            const clearNewsBtn = document.getElementById('clear-news-btn');
+            if (clearNewsBtn) {
+                clearNewsBtn.addEventListener('click', () => {
+                    newsRef.remove();
+                    localStorage.removeItem('tournament_news');
+                    showMessage('start-message', '✅ News cleared successfully!', false);
+                });
+            }
             
-            // Initialize with fixtures tab
+            const tournamentType = document.getElementById('tournament-type');
+            if (tournamentType) {
+                tournamentType.addEventListener('change', (e) => {
+                    const isLeague = e.target.value === 'league';
+                    const leagueRounds = document.getElementById('league-rounds-container');
+                    const groupOptions = document.getElementById('group-stage-options');
+                    if (leagueRounds) leagueRounds.classList.toggle('hidden', !isLeague);
+                    if (groupOptions) groupOptions.classList.toggle('hidden', isLeague);
+                });
+            }
+            
             switchTab('fixtures');
         };
 
         // ========== FIREBASE REALTIME LISTENER ==========
-        tournamentRef.on('value', (snapshot) => {
+        tournamentRef.on('value', async (snapshot) => {
             tournamentData = snapshot.val();
             
-            if (tournamentData) {
+            if (tournamentData && tournamentData.schedule) {
                 const standings = calculateStandings(tournamentData.teams, tournamentData.schedule, tournamentData.groups);
                 
-                // Always update visible tabs
                 renderFixtures(tournamentData);
                 renderPointsTable(standings, tournamentData.players, tournamentData.type, tournamentData.groups);
                 
-                // Update admin panel if visible
                 if (isAdmin || currentTab === 'admin') {
                     renderAdminManagementPanel(tournamentData);
+                    renderAdminResultsContent(tournamentData);
                 }
                 
-                // Update stats if visible
                 if (currentTab === 'stats') {
                     renderStats(standings, tournamentData.players);
                 }
+                
+                // Auto-generate knockout when group stage completes
+                if (tournamentData.type === 'group_knockout' && !tournamentData.knockoutGenerated) {
+                    await checkAndGenerateKnockout();
+                }
             } else {
-                // No tournament data
                 renderFixtures(null);
-                renderPointsTable({ overall: [], byGroup: {}, stats: {} }, null, 'league');
+                renderPointsTable({ overall: [], byGroup: {} }, null, 'league');
                 if (currentTab === 'stats') {
-                    renderStats({ overall: [], stats: {} });
+                    renderStats({ overall: [] }, null);
+                }
+                if (isAdmin) {
+                    renderAdminManagementPanel(null);
                 }
             }
         }, (error) => {
             console.error("Database error:", error);
+            showLoading(false);
         });
 
-        // News listener
         newsRef.on('value', (snapshot) => {
             renderNewsStrip(snapshot.val());
         });
